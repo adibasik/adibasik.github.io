@@ -143,8 +143,27 @@ dialog{width:100vw;height:100dvh;border:none;border-radius:0}
 @media(max-width:400px){.hero{height:510px}.intro{padding-top:29px}.filters button{padding:5px 9px}}
 @media(prefers-reduced-motion:no-preference){
 @keyframes enter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-.intro>*:not(button){animation:enter .6s both}.intro h1{animation-delay:.06s}.intro p{animation-delay:.12s}.intro .cta{animation:enter .6s .18s backwards}
+.intro>*:not(button){animation:enter .6s both}.intro h1{animation-delay:.06s}.intro p{animation-delay:.12s}.intro .actions{animation-delay:.18s}
 .card,dialog[open],details[open] p{animation:enter .3s backwards}
 }
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+.actions{display:flex;gap:12px}
+.secondary{background:#16141ecc;border:1px solid #ffffff40;color:white;box-shadow:none}
+.secondary:hover{background:#302737}
+.ai-note{display:flex;align-items:center;gap:9px;color:#ffab7b;font-size:clamp(15px,1.14vw,19px);font-weight:700;margin-top:12px}
+.ai-note:before{content:'';width:14px;height:14px;background:var(--accent);clip-path:polygon(40% 0,60% 0,60% 20%,80% 20%,80% 40%,100% 40%,100% 60%,80% 60%,80% 80%,60% 80%,60% 100%,40% 100%,40% 80%,20% 80%,20% 60%,0 60%,0 40%,20% 40%,20% 20%,40% 20%)}
+#services{padding-top:76px}
+.services article{border-top:1px solid var(--border);padding:24px 12px 10px 0}
+.services svg{width:26px;height:26px;color:var(--accent);stroke-width:1.75}
+.services h3{margin:12px 0 6px;font-size:21px}
+.services p{color:var(--dim);font-size:15px;line-height:1.65}
+@media(max-width:860px){.ai-note{font-size:14px;margin-top:9px}.actions{gap:9px}.actions a{padding:0 16px}.intro h1{margin-bottom:6px}}
+@media(max-width:680px){
+ .hero{height:clamp(555px,calc(74vw + 272px),745px)}
+ .ai-note{color:#ffb488}.actions a{margin-top:16px}
+ #services{padding-top:48px}.services{gap:0}
+ .services article{padding:19px 0;display:grid;grid-template-columns:26px 1fr;gap:6px 12px}
+ .services h3{margin:0;font-size:19px}.services p{grid-column:2}.services svg{width:23px;margin-top:1px}
+}
+@media(max-width:360px){.intro p{font-size:16px}.actions a{font-size:13px;padding:0 12px}.hero{height:528px}}
 
