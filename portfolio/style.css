@@ -152,7 +152,7 @@ dialog{width:100vw;height:100dvh;border:none;border-radius:0}
 .secondary:hover{background:#302737}
 .ai-note{display:flex;align-items:center;gap:9px;color:#ffab7b;font-size:clamp(15px,1.14vw,19px);font-weight:700;margin-top:12px}
 .ai-note:before{content:'';width:14px;height:14px;background:var(--accent);clip-path:polygon(40% 0,60% 0,60% 20%,80% 20%,80% 40%,100% 40%,100% 60%,80% 60%,80% 80%,60% 80%,60% 100%,40% 100%,40% 80%,20% 80%,20% 60%,0 60%,0 40%,20% 40%,20% 20%,40% 20%)}
-#services{padding-top:76px}
+#services{padding-top:38px}
 .services article{border-top:1px solid var(--border);padding:24px 12px 10px 0}
 .services svg{width:26px;height:26px;color:var(--accent);stroke-width:1.75}
 .services h3{margin:12px 0 6px;font-size:21px}
