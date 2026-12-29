@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KOMA — суши, роллы и свой сет в 3D</title>
+<meta name="description" content="Интерактивное демо суши-бара KOMA. Выбери роллы, собери свой сет в 3D и проверь корзину.">
+<meta name="theme-color" content="#faf7ef"><link rel="icon" href="mark.svg"><link rel="stylesheet" href="koma.css">
+<script defer src="shop.js"></script>
+</head>
+<body id="top">
+<svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<symbol id="bag" viewBox="0 0 24 24"><path d="M5 7h14l2 14H3zM9 10V6a3 3 0 0 1 6 0v4"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21C9 18 2 14 2 8a5.6 5.6 0 0 1 10-3 5.6 5.6 0 0 1 10 3c0 6-7 10-10 13z"/></symbol>
+<symbol id="cube" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></symbol>
+<symbol id="lens" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+<symbol id="cross" viewBox="0 0 24 24"><path d="M5 5l14 14m0-14L5 19"/></symbol>
+</svg>
+<header><a class="brand" href="#top"><img src="mark.svg" alt="">KOMA</a>
+<nav><a href="#menu">Меню</a><a href="#set">Собрать сет <sup>3D</sup></a><button data-act="delivery">Доставка</button></nav>
+<div class="tools">
+<button id="saved" data-act="saved" aria-label="Избранное"><svg><use href="#heart"/></svg></button>
+<button class="pill" data-act="cart"><svg><use href="#bag"/></svg><span>Корзина</span><b id="count">0</b></button>
+<button id="hamb" aria-label="Разделы" data-act="nav"><svg><path d="M2 6h20M2 12h20M2 18h20"/></svg></button>
+</div></header>
+<main>
+<section class="hero">
+<div class="poster">
+<div class="label"><i></i> Koma Sushi Club</div>
+<h1>Собери<br>свой <span>сет<svg viewBox="0 0 224 27" preserveAspectRatio="none" aria-hidden="true"><path d="M2 18Q96 -3 219 9L162 10Q103 10 6 21L197 4Q201 5 203 9L84 17L0 25Z"/></svg></span></h1>
+<p>Три ряда по четыре ролла. Выбери начинку для каждого и рассмотри сет в 3D.</p>
+<div class="heroBtns"><a class="pill red" href="#set"><svg><use href="#cube"/></svg>Собрать сет</a><a class="link" href="#menu">К меню <svg><use href="#arrow"/></svg></a></div>
+</div>
+<div class="heroImg">
+<img src="hero.webp" alt="Ролл с лососем, авокадо и сливочным сыром" fetchpriority="high">
+<button class="caption" data-act="dish" data-id="0">Филадельфия <svg><use href="#arrow"/></svg></button>
+</div>
+<svg class="stamp" viewBox="0 0 120 120" aria-hidden="true">
+<defs><path id="ring" d="M60 60m-43 0a43 43 0 1 1 86 0a43 43 0 1 1 -86 0"/></defs>
+<circle fill="#fcf7e9" stroke="#161511" stroke-width="2" cx="60" cy="60" r="58"/>
+<text><textPath href="#ring" textLength="268">KOMA SUSHI ★ KOMA SUSHI ★ </textPath></text>
+<g fill="none" stroke="currentColor" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"><path d="M32 63c0-22 54-22 55 0s-55 22-55 0Zm1-3q-2-29 28-29t26 30M41 49l1-9m35 9-1-9M48 43l10-6m4 5 11-5M60 66q3 6 7 0"/><path d="M49 61v3m25-3v3" stroke-width="5"/><path d="M41 66h4m32 0h4" stroke="#e83920"/></g>
+</svg></section>
+<section class="pad" id="menu"><div class="menuhead">
+<h2>Меню</h2>
+<div id="tabs" role="group" aria-label="Категории блюд"></div>
+<label class="search"><svg><use href="#lens"/></svg><input id="query" type="search" aria-label="Найти блюдо или ингредиент" placeholder="Поиск по меню"></label>
+</div><div id="dishes"></div></section>
+<section id="set">
+<div id="preview">
+<div class="eyebrow"><svg><use href="#cube"/></svg><span id="renderState">3D-конструктор</span></div>
+<div id="scene" tabindex="0" role="group" aria-label="Модель сета. Вращай мышью или стрелками"></div>
+<div class="camera"><button data-act="rotate" data-id="-1" aria-label="Повернуть влево">←</button><button data-act="reset">Вид сверху</button><button data-act="rotate" data-id="1" aria-label="Повернуть вправо">→</button></div>
+</div>
+<div class="configure"><h2>Свой сет</h2><p>12 штук · по 4 ролла в каждом ряду</p>
+<div id="rows"></div><button class="pill red wide" id="addSet" data-act="addSet"></button>
+</div></section>
+</main>
+<footer><a href="#top" class="brand"><img src="mark.svg" alt="">KOMA</a><p>Демо-проект <a href="../" target="_top">adibasik</a>. Заказы и оплата отключены.</p><button data-act="delivery">Условия доставки</button></footer>
+<dialog aria-labelledby="modalTitle"><div id="content"></div></dialog>
+<div id="toast" role="status"></div>
+</body></html>

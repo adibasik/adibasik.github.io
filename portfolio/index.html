@@ -7,10 +7,9 @@
 <meta name="description" content="Создаю сайты и ботов для Telegram и других платформ, автоматизирую задачи, работаю с базами данных. Делаю карточки товаров, монтаж и 3D-графику. Во всех проектах использую ИИ.">
 <meta name="theme-color" content="#0e0e14">
 <link rel="icon" href="cat.svg">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 <script defer src="art.js"></script>
-<script defer src="covers.js"></script>
-<script defer src="app.js?v=3"></script>
+<script defer src="app.js?v=4"></script>
 </head>
 <body id="top">
 <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -36,7 +35,7 @@
 <h1>adibasik<span>.</span></h1>
 <p>Сайты, боты и автоматизация.<br>Дизайн, видео и 3D.</p>
 <div class="ai-note">Во всех проектах использую ИИ</div>
-<div class="actions"><a class="cta" href="#projects">Мои проекты <svg><use href="#down"/></svg></a>
+<div class="actions"><a class="cta" href="#projects">Мои работы <svg><use href="#down"/></svg></a>
 <a class="cta secondary" href="#services">Услуги</a></div>
 <button id="motion" class="square" title="Остановить анимацию" aria-label="Остановить анимацию"><svg><use href="#pause"/></svg></button>
 </div>
@@ -59,11 +58,13 @@
 <h3>Монтаж и 3D</h3><p>Монтирую видео, добавляю титры и переходы. Создаю 3D-модели и визуализации товаров.</p></article>
 </div></section>
 <section id="projects">
-<div class="section-top"><h2>Проекты<sup>05</sup></h2>
-<div class="filters" role="group" aria-label="Тип проекта">
-<button aria-pressed="true" data-filter="all">Все</button><button aria-pressed="false" data-filter="web">Веб</button><button aria-pressed="false" data-filter="mod">Демо</button>
-</div></div>
-<div class="grid" id="cards"></div>
+<h2>Проекты</h2>
+<article class="feature" id="koma">
+<button id="previewKoma" aria-haspopup="dialog" aria-label="Попробовать KOMA в портфолио"><img src="koma/cover.webp" width="1360" height="635" loading="lazy" alt="Главная страница суши-бара KOMA"></button>
+<div class="copy"><div class="kind">Сайт · 3D · Демо</div><h3>KOMA Sushi Club</h3>
+<p>Собери сет из 12 роллов, поверни его в 3D и проверь, как меняется цена. В корзине можно выбрать доставку или самовывоз и пройти оформление без оплаты.</p>
+<div class="actions"><button id="openKoma" class="cta" aria-haspopup="dialog">Попробовать <svg><use href="#play"/></svg></button><a class="link" href="koma/index.html" target="_blank" rel="noopener">На весь экран <svg><use href="#up"/></svg></a></div>
+</div></article>
 </section>
 <section id="ideas">
 <h2>Идеи<sup>03</sup></h2>
@@ -79,7 +80,7 @@
 </div></main>
 <footer class="wrap"><span>© adibasik</span><a href="#top">Наверх <svg><use href="#down"/></svg></a></footer>
 <dialog aria-labelledby="projectTitle"><div class="panel">
-<div class="toolbar"><h3 id="projectTitle"></h3><a id="source" target="_blank" rel="noopener" aria-label="Открыть на GitHub"><svg><use href="#git"/></svg><span>Код</span></a>
+<div class="toolbar"><h3 id="projectTitle">KOMA Sushi Club</h3><a href="https://github.com/adibasik/adibasik.github.io/tree/main/portfolio/koma" id="source" target="_blank" rel="noopener" aria-label="Открыть на GitHub"><svg><use href="#git"/></svg><span>Код</span></a>
 <button id="size" class="square" aria-label="Развернуть"><svg><use href="#expand"/></svg></button>
 <button id="exit" class="square" aria-label="Закрыть"><svg><use href="#close"/></svg></button></div>
 <div id="demo"></div>
