@@ -4,8 +4,13 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KOMA — суши, роллы и свой сет в 3D</title>
 <meta name="description" content="Интерактивное демо суши-бара KOMA. Выбери роллы, собери свой сет в 3D и проверь корзину.">
-<meta name="theme-color" content="#faf7ef"><link rel="icon" href="mark.svg"><link rel="stylesheet" href="koma.css">
-<script defer src="shop.js"></script>
+<meta name="color-scheme" content="light dark"><meta name="theme-color" content="#faf7ef">
+<script>
+try{if(['light','dark'].includes(localStorage.getItem('koma-theme')))document.documentElement.dataset.theme=localStorage.getItem('koma-theme')}catch{}
+if(!document.documentElement.dataset.theme)document.documentElement.dataset.theme=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'
+</script>
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="koma.css?v=2">
+<script defer src="shop.js?v=2"></script>
 </head>
 <body id="top">
 <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -20,6 +25,7 @@
 <header><a class="brand" href="#top"><img src="mark.svg" alt="">KOMA</a>
 <nav><a href="#menu">Меню</a><a href="#set">Собрать сет <sup>3D</sup></a><button data-act="delivery">Доставка</button></nav>
 <div class="tools">
+<button id="theme" aria-label="Сменить тему"><svg viewBox="0 0 24 24"><path class="moon" d="M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11Z"/><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></g></svg></button>
 <button id="saved" data-act="saved" aria-label="Избранное"><svg><use href="#heart"/></svg></button>
 <button class="pill" data-act="cart"><svg><use href="#bag"/></svg><span>Корзина</span><b id="count">0</b></button>
 <button id="hamb" aria-label="Разделы" data-act="nav"><svg><path d="M2 6h20M2 12h20M2 18h20"/></svg></button>
@@ -54,7 +60,9 @@
 <div class="camera"><button data-act="rotate" data-id="-1" aria-label="Повернуть влево">←</button><button data-act="reset">Вид сверху</button><button data-act="rotate" data-id="1" aria-label="Повернуть вправо">→</button></div>
 </div>
 <div class="configure"><h2>Свой сет</h2><p>12 штук · по 4 ролла в каждом ряду</p>
+<div class="recipes" aria-label="Готовые сочетания"><button data-recipe="023">Классика</button><button data-recipe="051">С лососем</button><button data-recipe="345">Маки</button></div>
 <div id="rows"></div><button class="pill red wide" id="addSet" data-act="addSet"></button>
+<button id="share">Скопировать ссылку на сет</button>
 </div></section>
 </main>
 <footer><a href="#top" class="brand"><img src="mark.svg" alt="">KOMA</a><p>Демо-проект <a href="../" target="_top">adibasik</a>. Заказы и оплата отключены.</p><button data-act="delivery">Условия доставки</button></footer>

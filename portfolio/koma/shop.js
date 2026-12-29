@@ -1,5 +1,20 @@
 'use strict';
 const $=q=>document.querySelector(q);
+function theme(value){
+ document.documentElement.dataset.theme=value;
+ const label=value==='dark'?'Включить светлую тему':'Включить тёмную тему';
+ $('#theme').title=label;$('#theme').setAttribute('aria-label',label);
+ $('meta[name=theme-color]').content=value==='dark'?'#191816':'#fbf8f0'
+}
+theme(document.documentElement.dataset.theme);
+$('#theme').onclick=()=>{
+ const t=document.documentElement.dataset.theme==='dark'?'light':'dark';
+ theme(t);try{localStorage.setItem('koma-theme',t)}catch{}
+};
+matchMedia('(prefers-color-scheme: dark)').onchange=e=>{
+ try{if(localStorage.getItem('koma-theme'))return}catch{}
+ theme(e.matches?'dark':'light')
+};
 const menu=[
  ['Филадельфия',720,260,'Лосось, сливочный сыр, огурец, авокадо'],
  ['Калифорния',640,230,'Снежный краб, икра тобико, авокадо, огурец'],
@@ -109,6 +124,7 @@ function checkout(){
  }
 }
 function drawRows(){
+ document.querySelectorAll('[data-recipe]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.recipe===rows.join(''))));
  $('#rows').innerHTML=rows.map((n,r)=>`<div class="choice">${photo(n)}<label><small>Ряд 0${r+1}</small><select data-row="${r}">${menu.slice(0,6).map(([name],i)=>'<option value="'+i+'" '+(n===i?'selected':'')+'>'+name+'</option>').join('')}</select></label><b>${rub(menu[n][1]/2)}</b></div>`).join('');
  $('#addSet').innerHTML='В корзину <span>'+rub(price('s'+rows.join('')))+'</span>';
  viewer?.update(rows);save()
@@ -143,6 +159,15 @@ document.addEventListener('click',e=>{
  case 'reset':viewer?.rotate(0);break
  }
 });
+const shared=new URLSearchParams(location.search).get('set');
+if(/^[0-5]{3}$/.test(shared))rows=[...shared].map(Number);
+document.querySelectorAll('[data-recipe]').forEach(b=>b.onclick=()=>{rows=[...b.dataset.recipe].map(Number);drawRows()});
+$('#share').onclick=async()=>{
+ const url=new URL(location.protocol==='file:'?'https://adibasik.github.io/portfolio/koma/':location.href);
+ url.search='?set='+rows.join('');url.hash='set';
+ try{await navigator.clipboard.writeText(url.href);notify('Ссылка на сет скопирована')}
+ catch{panel('Поделиться сетом','<label class="field">Ссылка на выбранный сет<input id="shareUrl" readonly></label>');$('#shareUrl').value=url.href;$('#shareUrl').select()}
+};
 display();drawRows();
 function fallback(){
  $('#renderState').textContent='Вид сверху · без WebGL';$('.camera').hidden=true;$('.camera').style.display='none';

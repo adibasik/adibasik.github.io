@@ -127,16 +127,39 @@ dialog{width:100vw;height:100dvh;border:none;border-radius:0}
 @media(max-width:360px){.intro p{font-size:16px}.actions a{font-size:13px;padding:0 12px}.hero{height:528px}}
 
 
-.feature{display:grid;grid-template-columns:55% 1fr;gap:4%;align-items:center;margin-top:30px}
-#previewKoma{border-radius:14px;overflow:hidden}
-#previewKoma img{display:block;width:100%;height:auto;transition:transform .35s}
-#previewKoma:hover img{transform:scale(1.025)}
+
+.showcase{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,46px);margin-top:32px}
+.feature{display:flex;flex-direction:column;min-width:0}
+.shots{position:relative}
+.show{border-radius:16px;overflow:hidden;display:block;width:100%;background:#272634}
+.show img{width:100%;height:auto;display:block;transition:transform .35s}
+.show img[hidden]{display:none}
+.show:hover img{transform:scale(1.02)}
+.choose{margin:12px 0 22px;display:flex;gap:14px}
+.choose button{color:var(--dim);font-size:13px;font-weight:650;padding:4px 0;display:flex;align-items:center;gap:7px}
+.choose button:before{content:'';height:5px;width:10px;border-radius:4px;background:#46454e;transition:width .25s}
+.choose button[aria-pressed=true]:before{width:22px;background:var(--accent)}
+.choose button[aria-pressed=true],.choose button:hover{color:white}
 .kind{font-size:14px;font-weight:650;color:var(--accent)}
-.copy h3{line-height:1.16;font-size:clamp(26px,2.4vw,36px);letter-spacing:-.05em;margin:10px 0 15px}
-.copy p{color:var(--dim);line-height:1.6}
-.copy .actions{align-items:center;gap:22px;flex-wrap:wrap;margin-top:24px}
+.copy{flex:1;display:flex;flex-direction:column}
+.copy h3{line-height:1.16;font-size:clamp(28px,2.4vw,36px);letter-spacing:-.05em;margin:8px 0 14px}
+.copy p{color:var(--dim);line-height:1.6;margin-bottom:24px;max-width:510px}
+.copy .actions{align-items:center;gap:22px;margin-top:auto;flex-wrap:wrap}
 .copy .cta{margin:0;height:44px;font-size:15px;gap:12px;padding:0 18px}
 .copy .cta svg{width:15px}
-.copy .link{font-size:14px}
-@media(max-width:950px){.feature{grid-template-columns:1fr;gap:24px}.copy{max-width:640px}}
-@media(max-width:480px){.copy .actions{gap:14px}.copy .cta{font-size:14px;padding:0 12px}.copy .link{font-size:13px}.toolbar h3{font-size:17px}}
+.copy .link{font-size:15px;color:var(--fg)}
+.copy .link:hover,.outside:hover{color:var(--accent)}
+.outside{color:var(--dim);display:grid;place-items:center;width:40px;height:40px;border:1px solid var(--border);border-radius:50%;margin-left:auto}
+.outside svg{width:16px}
+#services{padding-top:84px}
+#mobileMenu{display:none}
+@media(max-width:900px){.copy .actions{gap:13px}.copy .cta{padding:0 12px}.copy .link{font-size:14px}.copy .cta{font-size:14px}.bar{position:relative}}
+@media(max-width:780px){
+.showcase{grid-template-columns:1fr;gap:50px;margin-top:24px}
+#services{padding-top:62px}.choose{margin-bottom:13px}.copy p{font-size:15px}
+#links{display:none}#mobileMenu{display:flex;height:35px;width:36px}
+.github{margin-left:auto;margin-right:10px}
+#links.open{display:flex;position:absolute;inset:calc(100% + 1px) 0 auto;z-index:10;align-items:stretch;flex-direction:column;background:#181820;padding:12px 22px;gap:0;border-radius:16px;border:1px solid #343443;box-shadow:0 12px 50px #0007}
+#links a{padding:14px 0}
+}
+@media(max-width:360px){.copy .actions{gap:10px}.copy .cta{font-size:13px;gap:5px}.copy .link{font-size:13px}.outside{width:32px;height:32px}.github svg:last-child{display:none}}

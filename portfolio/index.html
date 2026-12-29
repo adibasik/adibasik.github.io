@@ -7,9 +7,9 @@
 <meta name="description" content="Создаю сайты и ботов для Telegram и других платформ, автоматизирую задачи, работаю с базами данных. Делаю карточки товаров, монтаж и 3D-графику. Во всех проектах использую ИИ.">
 <meta name="theme-color" content="#0e0e14">
 <link rel="icon" href="cat.svg">
-<link rel="stylesheet" href="style.css?v=4">
-<script defer src="art.js"></script>
-<script defer src="app.js?v=4"></script>
+<link rel="stylesheet" href="style.css?v=5">
+<script defer src="art.js?v=5"></script>
+<script defer src="app.js?v=5"></script>
 </head>
 <body id="top">
 <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -24,8 +24,9 @@
 </svg>
 <header><div class="wrap bar">
 <a class="brand" href="#top"><img src="cat.svg" alt="" width="34" height="34">adibasik</a>
-<nav><a href="#services">Услуги</a><a href="#projects">Проекты</a><a href="#ideas">Идеи</a><a href="#about">Как я работаю</a></nav>
+<nav id="links"><a href="#projects">Проекты</a><a href="#services">Услуги</a><a href="#ideas">Идеи</a><a href="#about">Как я работаю</a></nav>
 <a class="github" href="https://github.com/adibasik" target="_blank" rel="noopener"><svg><use href="#git"/></svg>GitHub<svg class="small"><use href="#up"/></svg></a>
+<button id="mobileMenu" class="square" aria-expanded="false" aria-label="Меню" aria-controls="links"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
 </div></header>
 <main>
 <section class="hero">
@@ -41,6 +42,31 @@
 </div>
 </section>
 <div class="wrap">
+<section id="projects"><h2>Проекты<sup>02</sup></h2>
+<div class="showcase"><article class="feature" id="koma">
+ <div class="shots">
+ <button class="show" id="previewKoma" aria-haspopup="dialog" aria-label="Открыть KOMA Sushi Club">
+ <img src="koma/home.webp" width="1152" height="770" alt="Меню" ><img src="koma/box.webp" width="1152" height="770" alt="Конструктор" hidden loading="lazy">
+ </button>
+ <div class="choose" role="group" aria-label="Превью KOMA Sushi Club"><button aria-pressed="true">Меню</button><button aria-pressed="false">Конструктор</button></div>
+ </div>
+ <div class="copy"><div class="kind">Сайт ресторана · 3D</div><h3>KOMA Sushi Club</h3>
+ <p>Собери сет из 12 роллов, поверни его в 3D и поделись ссылкой. Пройти оформление можно без оплаты.</p>
+ <div class="actions"><button id="openKoma" class="cta" aria-haspopup="dialog">Попробовать <svg><use href="#play"/></svg></button><button class="link" id="jumpBox">Собрать сет</button>
+ <a class="outside" href="koma/index.html" target="_blank" rel="noopener" aria-label="KOMA Sushi Club в новой вкладке" title="Открыть в новой вкладке"><svg><use href="#up"/></svg></a></div>
+ </div></article>
+<article class="feature" id="desk">
+ <div class="shots">
+ <button class="show" id="previewDesk" aria-haspopup="dialog" aria-label="Открыть Order Desk">
+ <img src="desk/cover.webp" width="1152" height="770" alt="Чат" ><img src="desk/data.webp" width="1152" height="770" alt="База заказов" hidden loading="lazy">
+ </button>
+ <div class="choose" role="group" aria-label="Превью Order Desk"><button aria-pressed="true">Чат</button><button aria-pressed="false">База заказов</button></div>
+ </div>
+ <div class="copy"><div class="kind">Telegram-бот · Автоматизация · SQLite</div><h3>Order Desk</h3>
+ <p>Оформи заказ в чате цветочной мастерской. Переключись на сторону флориста и отправь уведомление о готовности. В демо данные хранятся в браузере.</p>
+ <div class="actions"><button id="openDesk" class="cta" aria-haspopup="dialog">Автопоказ <svg><use href="#play"/></svg></button><button class="link" id="handsOn">Вручную</button>
+ <a class="outside" href="desk/index.html" target="_blank" rel="noopener" aria-label="Order Desk в новой вкладке" title="Открыть в новой вкладке"><svg><use href="#up"/></svg></a></div>
+ </div></article></div></section>
 <section id="services">
 <h2>Чем могу помочь</h2>
 <div class="grid services">
@@ -57,17 +83,9 @@
 <article><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10"/></svg>
 <h3>Монтаж и 3D</h3><p>Монтирую видео, добавляю титры и переходы. Создаю 3D-модели и визуализации товаров.</p></article>
 </div></section>
-<section id="projects">
-<h2>Проекты</h2>
-<article class="feature" id="koma">
-<button id="previewKoma" aria-haspopup="dialog" aria-label="Попробовать KOMA в портфолио"><img src="koma/cover.webp" width="1360" height="635" loading="lazy" alt="Главная страница суши-бара KOMA"></button>
-<div class="copy"><div class="kind">Сайт · 3D · Демо</div><h3>KOMA Sushi Club</h3>
-<p>Собери сет из 12 роллов, поверни его в 3D и проверь, как меняется цена. В корзине можно выбрать доставку или самовывоз и пройти оформление без оплаты.</p>
-<div class="actions"><button id="openKoma" class="cta" aria-haspopup="dialog">Попробовать <svg><use href="#play"/></svg></button><a class="link" href="koma/index.html" target="_blank" rel="noopener">На весь экран <svg><use href="#up"/></svg></a></div>
-</div></article>
-</section>
+
 <section id="ideas">
-<h2>Идеи<sup>03</sup></h2>
+<h2>Идеи<sup>02</sup></h2>
 <p class="muted">Концепции будущих проектов</p>
 <div id="concepts"></div>
 </section>

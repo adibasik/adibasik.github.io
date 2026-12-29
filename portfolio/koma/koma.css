@@ -163,3 +163,29 @@ footer{flex-wrap:wrap}footer p{order:3;width:100%}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
 
+:root{color-scheme:only light}
+:root[data-theme=dark]{color-scheme:only dark;--paper:#191816;--ink:#faf6eb;--edge:#423f37;--soft:#322f29;--red:#ff6247}
+#theme{width:24px;height:30px;display:grid;place-items:center}
+#theme svg{width:22px;height:22px}
+#theme:hover{color:var(--red)}
+[data-theme=dark] .moon,[data-theme=light] .sun{display:none}
+[data-theme=dark] .pill:not(.red),[data-theme=dark] .plus,[data-theme=dark] .camera button,[data-theme=dark] #tabs button[aria-pressed=true],[data-theme=dark] .segments button[aria-pressed=true],[data-theme=dark] #toast{color:#191816}
+[data-theme=dark] :is(.plus,.pill:not(.red),.camera button):hover{background:#e2d4b8}
+[data-theme=dark] :is(small,.description,.light,.note,footer p,.configure>p,.search input::placeholder){color:#c8c0b4}
+[data-theme=dark] .red{background:#dc341f;color:white}
+[data-theme=dark] .red:hover{background:#be2c17}
+[data-theme=dark] :is(.stamp,#preview,.fav){color:#191813;color-scheme:only light}
+[data-theme=dark] #preview{background:#d6cbb9}
+[data-theme=dark] .fav.active svg{color:#d82f18;fill:#d82f18}
+[data-theme=dark] .field select,[data-theme=dark] option{background:var(--paper);color:var(--ink)}
+[data-theme=dark] .picture{border-radius:8px}
+[data-theme=dark] .x:hover,[data-theme=dark] .qty button:hover{background:#ffffff18}
+.recipes{display:flex;flex-wrap:wrap;gap:6px;margin-top:22px}
+.recipes button{border:1px solid var(--edge);padding:7px 12px;border-radius:32px;font-size:14px}
+.recipes button[aria-pressed=true]{color:var(--paper);background:var(--ink)}
+.recipes button:hover{border-color:var(--red)}
+#rows{margin:18px 0}
+#share{display:block;margin:16px auto 0;font-size:14px;text-decoration:underline;text-underline-offset:4px}
+#share:hover{color:var(--red)}
+@media(max-width:450px){.tools{gap:12px}.recipes button{font-size:13px;padding:7px 10px}}
+@media(max-width:360px){.tools{gap:9px}.brand{font-size:24px}.brand img{width:30px}.recipes button{font-size:12px;padding:6px 8px}}
