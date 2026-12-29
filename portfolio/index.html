@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>adibasik — веб-приложения и моды</title>
+<meta name="description" content="Портфолио adibasik. Калькуляторы RW Toolkit и интерактивные демо Moonshine, FarmLink, Auto Command и TapeMouse.">
+<meta name="theme-color" content="#0e0e14">
+<link rel="icon" href="cat.svg">
+<link rel="stylesheet" href="style.css">
+<script defer src="art.js"></script>
+<script defer src="covers.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body id="top">
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="git" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M12 .7a11.6 11.6 0 0 0-3.66 22.6c.58.1.8-.25.8-.56v-2.16c-3.25.71-3.94-1.38-3.94-1.38-.53-1.35-1.3-1.7-1.3-1.7-1.06-.73.08-.71.08-.71 1.17.08 1.78 1.2 1.78 1.2 1.04 1.79 2.73 1.27 3.4.97.1-.75.41-1.26.74-1.55-2.6-.29-5.31-1.3-5.31-5.77 0-1.28.45-2.32 1.2-3.14-.12-.3-.52-1.49.12-3.1 0 0 .99-.32 3.22 1.2a11 11 0 0 1 5.86 0c2.23-1.52 3.21-1.2 3.21-1.2.65 1.61.25 2.8.13 3.1a4.5 4.5 0 0 1 1.2 3.14c0 4.49-2.73 5.47-5.33 5.76.42.37.79 1.08.79 2.18v3.16c0 .31.2.67.8.56A11.6 11.6 0 0 0 12 .7"/></symbol>
+<symbol id="up" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 3v18m-8-8 8 8 8-8"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4" d="M8 5v14m8-14v14"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="m6 4 13 8-13 8z"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></symbol>
+<symbol id="shrink" viewBox="0 0 24 24"><path d="M10 4v6H4m16 0h-6V4M4 14h6v6m4 0v-6h6"/></symbol>
+</svg>
+<header><div class="wrap bar">
+<a class="brand" href="#top"><img src="cat.svg" alt="" width="34" height="34">adibasik</a>
+<nav><a href="#projects">Проекты</a><a href="#ideas">Идеи</a><a href="#about">Обо мне</a></nav>
+<a class="github" href="https://github.com/adibasik" target="_blank" rel="noopener"><svg><use href="#git"/></svg>GitHub<svg class="small"><use href="#up"/></svg></a>
+</div></header>
+<main>
+<section class="hero">
+<canvas id="sky" width="640" height="250" aria-hidden="true"></canvas>
+<div class="wrap intro">
+<div class="hello"><b>&gt;_</b> Привет, я</div>
+<h1>adibasik<span>.</span></h1>
+<p>Создаю веб-приложения<br>и моды для Minecraft.</p>
+<a class="cta" href="#projects">Мои проекты <svg><use href="#down"/></svg></a>
+<button id="motion" class="square" title="Остановить анимацию" aria-label="Остановить анимацию"><svg><use href="#pause"/></svg></button>
+</div>
+</section>
+<div class="wrap">
+<section id="projects">
+<div class="section-top"><h2>Проекты<sup>05</sup></h2>
+<div class="filters" role="group" aria-label="Тип проекта">
+<button aria-pressed="true" data-filter="all">Все</button><button aria-pressed="false" data-filter="web">Веб</button><button aria-pressed="false" data-filter="mod">Моды</button>
+</div></div>
+<div class="grid" id="cards"></div>
+</section>
+<section id="ideas">
+<h2>Идеи<sup>03</sup></h2>
+<p class="muted">Концепции будущих проектов</p>
+<div id="concepts"></div>
+</section>
+<section id="about">
+<img src="cat.svg" width="82" height="82" alt="">
+<div><h2>Обо мне</h2><p>Я adibasik. Пишу моды на Java для Fabric и делаю инструменты на JavaScript. Люблю превращать игровые задачи в понятные интерфейсы, от расчёта цен до планирования команд.</p>
+<a class="link" href="https://github.com/adibasik" target="_blank" rel="noopener">Мой GitHub <svg><use href="#up"/></svg></a></div>
+</section>
+</div></main>
+<footer class="wrap"><span>© adibasik</span><a href="#top">Наверх <svg><use href="#down"/></svg></a></footer>
+<dialog aria-labelledby="projectTitle"><div class="panel">
+<div class="toolbar"><h3 id="projectTitle"></h3><a id="source" target="_blank" rel="noopener" aria-label="Открыть на GitHub"><svg><use href="#git"/></svg><span>Код</span></a>
+<button id="size" class="square" aria-label="Развернуть"><svg><use href="#expand"/></svg></button>
+<button id="exit" class="square" aria-label="Закрыть"><svg><use href="#close"/></svg></button></div>
+<div id="demo"></div>
+</div></dialog>
+</body></html>
