@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="only dark">
+<meta name="theme-color" content="#18181c">
+<title>FORMA — 3D-студия карточек для маркетплейсов</title>
+<meta name="description" content="Создай серию рекламных карточек для маркетплейса. Три объёмные модели, свои фото, настройка света, ракурса и текста. Экспорт в PNG, JPG и ZIP.">
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="studio.css?v=1">
+<script defer src="../player.js?v=1"></script><script defer src="app.js?v=1"></script>
+</head>
+<body inert>
+<div id="loading" role="status">Загружаем студию…</div>
+<svg aria-hidden="true" class="defs" xmlns="http://www.w3.org/2000/svg">
+<symbol id="play" viewBox="0 0 24 24"><path d="M6 4v16l13-8z" fill="currentColor"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></symbol>
+<symbol id="back" viewBox="0 0 24 24"><path d="M9 5 4 10l5 5M4 10h10q6 0 6 6v3"/></symbol>
+<symbol id="save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+<symbol id="rotate" viewBox="0 0 24 24"><path d="M17 7C28 10 21 18 12 18S-4 10 7 7M9 14l4 4-4 4M12 4v7"/></symbol>
+<symbol id="reset" viewBox="0 0 24 24"><path d="M4 5v6h6M4 11a8 8 0 1 1 1 6"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+<symbol id="cross" viewBox="0 0 24 24"><path d="M5 5l14 14m0-14L5 19"/></symbol>
+<symbol id="cube" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10"/></symbol>
+<symbol id="type" viewBox="0 0 24 24"><path d="M4 8V5h16v3M12 5v14m-4 0h8"/></symbol>
+<symbol id="left" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+</svg>
+<header>
+<div class="brand"><img src="mark.svg" alt="" width="31" height="31">FORMA</div>
+<span class="subtitle">Студия карточек</span>
+<div id="history"><button id="undo" aria-label="Отменить" title="Отменить (Ctrl + Z)"><svg><use href="#back"/></svg></button><button id="redo" aria-label="Вернуть" title="Вернуть (Ctrl + Y)"><svg class="flip"><use href="#back"/></svg></button></div>
+<div id="controls"><button id="tour"></button><button id="own" aria-label="Вернуться к своему проекту" hidden>Мой проект</button></div>
+<button class="primary" id="export"><svg><use href="#save"/></svg>Экспорт</button>
+</header>
+<div id="guide" hidden><span id="counter"></span><span id="hint" aria-live="polite"></span><i></i></div>
+<main>
+<aside id="series">
+<h2>Серия <small>03</small></h2>
+<div id="pages"></div>
+<div class="format"><h3>Формат</h3><div id="ratios" class="seg"></div><small id="size"></small></div>
+<span id="status" role="status"></span>
+</aside>
+<section id="studio" aria-label="Просмотр карточки">
+<div id="surface"><canvas id="art" tabindex="0" aria-label="Карточка. Перетащи товар для поворота или используй стрелки."></canvas></div>
+<div id="tools">
+<button id="prev" aria-label="Предыдущая карточка"><svg><use href="#left"/></svg></button>
+<button id="spin" aria-label="Вращать товар" title="Вращать товар" aria-pressed="false"><svg><use href="#rotate"/></svg> Вращать</button>
+<button id="home" aria-label="Исходный ракурс" title="Исходный ракурс"><svg><use href="#reset"/></svg></button>
+<button id="next" aria-label="Следующая карточка"><svg class="flip"><use href="#left"/></svg></button>
+</div>
+</section>
+<aside id="inspector">
+<nav><button data-tab="scene"><svg><use href="#cube"/></svg>Сцена</button><button data-tab="text"><svg><use href="#type"/></svg>Текст</button></nav>
+<div id="params">
+<div id="scene">
+<h3>Товар <output id="productName"></output></h3>
+<div id="products"><button id="upload" title="Загрузить своё фото" aria-label="Загрузить своё фото"><svg><use href="#plus"/></svg></button></div>
+<input type="file" id="file" accept="image/png,image/jpeg,image/webp" hidden>
+<button id="photo" class="link">Добавить своё фото</button>
+<div id="materials"><h3>Корпус <output id="colorName"></output></h3><div id="colors" class="swatches"></div></div>
+<h3>Фон <output id="bgName"></output></h3>
+<div id="backgrounds" class="swatches"></div>
+<div id="ranges"></div>
+</div>
+<div id="text" hidden>
+<h3>О товаре</h3>
+<label>Название<input id="name" maxlength="24"></label>
+<label>Тип товара<input id="category" maxlength="42"></label>
+<h3>Характеристики</h3>
+<div id="specs"></div>
+<label class="toggle"><input id="labelled" type="checkbox">Показывать надписи</label>
+<p>Текст обновляется сразу на всех трёх карточках.</p>
+</div>
+<button class="link" id="reset"><svg><use href="#reset"/></svg>Сбросить настройки</button>
+</div>
+</aside>
+</main>
+<dialog id="out" aria-labelledby="outTitle"><div class="top"><h2 id="outTitle">Экспорт серии</h2><button class="close" aria-label="Закрыть"><svg><use href="#cross"/></svg></button></div>
+<div id="proof"></div>
+<div class="outRow"><span id="resolution"></span><div class="seg"><button data-ext="png">PNG</button><button data-ext="jpeg">JPG</button></div></div>
+<div id="files"><button id="single">Текущий кадр</button><button class="primary" id="all"><svg><use href="#save"/></svg>Все 3 в ZIP</button></div>
+<button id="loop"><svg><use href="#rotate"/></svg>Анимация 360° · WebP</button>
+<p id="info" role="status">Файлы создаются в браузере</p></dialog>
+<div id="toast" role="status" hidden></div>
+</body></html>

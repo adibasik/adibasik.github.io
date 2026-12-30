@@ -7,9 +7,9 @@
 <meta name="description" content="Создаю сайты и ботов для Telegram и других платформ, автоматизирую задачи, работаю с базами данных. Делаю карточки товаров, монтаж и 3D-графику. Во всех проектах использую ИИ.">
 <meta name="theme-color" content="#0e0e14">
 <link rel="icon" href="cat.svg">
-<link rel="stylesheet" href="style.css?v=6">
-<script defer src="art.js?v=6"></script>
-<script defer src="app.js?v=6"></script>
+<link rel="stylesheet" href="style.css?v=7">
+<script defer src="art.js?v=7"></script>
+<script defer src="app.js?v=7"></script>
 </head>
 <body id="top">
 <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -42,8 +42,22 @@
 </div>
 </section>
 <div class="wrap">
-<section id="projects"><h2>Проекты<sup>02</sup></h2>
-<div class="showcase"><article class="feature" id="koma">
+<section id="projects"><h2>Проекты<sup>03</sup></h2>
+<div class="showcase">
+<article class="feature" id="forma">
+ <div class="shots">
+ <button class="show" id="previewForma" aria-haspopup="dialog" aria-label="Открыть студию FORMA">
+ <img src="forma/cover.webp" width="1152" height="770" alt="Редактор с 3D-моделью наушников"><img src="forma/series.webp" width="1152" height="770" alt="Три карточки камеры" hidden loading="lazy">
+ </button>
+ <div class="choose" role="group" aria-label="Превью FORMA"><button aria-pressed="true">Студия</button><button aria-pressed="false">Серия карточек</button></div>
+ </div>
+ <div class="copy"><div class="kind">3D · Карточки для маркетплейсов</div><h3>FORMA</h3>
+ <p>Поверни товар, подбери свет и оформи три карточки. Можно загрузить своё фото, скачать серию или сохранить анимацию 3D-модели.</p>
+ <div class="actions"><button id="openForma" class="cta" aria-haspopup="dialog">Автопоказ <svg><use href="#play"/></svg></button><button class="link" id="editForma">Вручную</button>
+ <a class="outside" href="forma/index.html" target="_blank" rel="noopener" aria-label="FORMA в новой вкладке" title="Открыть в новой вкладке"><svg><use href="#up"/></svg></a></div>
+ </div>
+</article>
+<article class="feature" id="koma">
  <div class="shots">
  <button class="show" id="previewKoma" aria-haspopup="dialog" aria-label="Открыть KOMA Sushi Club">
  <img src="koma/home.webp?v=2" width="1152" height="770" alt="Меню" ><img src="koma/box.webp?v=2" width="1152" height="770" alt="Конструктор" hidden loading="lazy">
@@ -85,8 +99,8 @@
 </div></section>
 
 <section id="ideas">
-<h2>Идеи<sup>02</sup></h2>
-<p class="muted">Концепции будущих проектов</p>
+<h2>Идеи<sup>01</sup></h2>
+<p class="muted">Следующий проект</p>
 <div id="concepts"></div>
 </section>
 <section id="about">

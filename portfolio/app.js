@@ -1,13 +1,12 @@
 const $=q=>document.querySelector(q);
 const concepts=[
  ['Pixel Forge','Студия пиксельной анимации','Редактор со слоями, палитрами и покадровой анимацией. Полупрозрачный предыдущий кадр помогает рисовать движение. Результат можно будет сохранить как GIF или набор кадров.'],
- ['Showroom 3D','Конструктор витрин для товаров','Продавец загружает модель товара, меняет материалы и свет, выбирает ракурсы. Из одной сцены можно будет получить интерактивную витрину для сайта, серию карточек и короткий ролик.']
 ];
 $('#concepts').innerHTML=concepts.map(([name,tag,description])=>`<details><summary><b>${name}</b><span>${tag}</span></summary><p>${description}</p></details>`).join('');
 const dialog=$('dialog'),demo=$('#demo');
 function launch(id,route=''){
  const frame=document.createElement('iframe');
- const title=id==='koma'?'KOMA Sushi Club':'Order Desk';
+ const title={forma:'FORMA',koma:'KOMA Sushi Club',desk:'Order Desk'}[id];
  $('#projectTitle').textContent=title;
  $('#source').href='https://github.com/adibasik/adibasik.github.io/tree/main/portfolio/'+id;
  frame.title=title+' · демо';
@@ -27,6 +26,8 @@ function expand(full){
  $('#size use').setAttribute('href',full?'#shrink':'#expand');
  $('#size').setAttribute('aria-label',full?'Свернуть':'Развернуть');
 }
+$('#previewForma').onclick=$('#openForma').onclick=()=>launch('forma','?tour');
+$('#editForma').onclick=()=>launch('forma','?manual');
 $('#previewKoma').onclick=$('#openKoma').onclick=()=>launch('koma','?tour');
 $('#jumpBox').onclick=()=>launch('koma','#set');
 $('#previewDesk').onclick=$('#openDesk').onclick=()=>launch('desk','?tour');
@@ -47,6 +48,6 @@ menu.onclick=()=>toggleMenu(!$('#links').classList.contains('open'));
 document.addEventListener('click',e=>{if(!menu.contains(e.target))toggleMenu(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')toggleMenu(false)});
 $('#size').onclick=()=>expand(!dialog.classList.contains('full'));
-$('#exit').onclick=()=>dialog.close();
+$('#exit').onclick=()=>{demo.replaceChildren();dialog.close()};
 dialog.onclick=e=>{if(e.target===dialog)dialog.close()};
-dialog.onclose=()=>{demo.replaceChildren();expand(false)};
+dialog.onclose=()=>{if(!dialog.open){demo.replaceChildren();expand(false)}};
