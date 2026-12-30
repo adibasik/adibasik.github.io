@@ -164,7 +164,7 @@ footer{flex-wrap:wrap}footer p{order:3;width:100%}
 
 
 :root{color-scheme:only light}
-:root[data-theme=dark]{color-scheme:only dark;--paper:#191816;--ink:#faf6eb;--edge:#423f37;--soft:#322f29;--red:#ff6247}
+:root[data-theme=dark]{color-scheme:only dark;--paper:#191816;--ink:#f2e7d8;--edge:#423f37;--soft:#322f29;--red:#ff6247}
 #theme{width:24px;height:30px;display:grid;place-items:center}
 #theme svg{width:22px;height:22px}
 #theme:hover{color:var(--red)}
@@ -189,3 +189,29 @@ footer{flex-wrap:wrap}footer p{order:3;width:100%}
 #share:hover{color:var(--red)}
 @media(max-width:450px){.tools{gap:12px}.recipes button{font-size:13px;padding:7px 10px}}
 @media(max-width:360px){.tools{gap:9px}.brand{font-size:24px}.brand img{width:30px}.recipes button{font-size:12px;padding:6px 8px}}
+
+:root{--pointer-color:#ffae79}
+[data-theme=dark] .heroImg img{filter:brightness(.84) saturate(.94)}
+[data-theme=dark] .stamp{filter:brightness(.86)}
+[data-theme=dark] #preview{background:radial-gradient(ellipse at 42% 42%,#896953,#4a3931 58%,#302825);color:var(--ink);color-scheme:only dark}
+[data-theme=dark] .picture{background:#332c26}
+[data-theme=dark] .photo{filter:brightness(.84) saturate(1.12)}
+[data-theme=dark] .picture .photo{mask-image:radial-gradient(ellipse,#000 47%,#000b 58%,transparent 73%)}
+[data-theme=dark] :is(header,.hero,.heroImg,#preview,#set){border-color:var(--edge)}
+#startTour svg{transform:none;width:20px}
+.heroBtns{flex-wrap:wrap}
+#showbar:not([hidden]){position:fixed;bottom:max(15px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:90;display:flex;align-items:center;gap:6px;max-width:calc(100vw - 20px);width:max-content;padding:6px 8px 6px 17px;border-radius:32px;background:#231f1cf5;color:#f8eadd;border:1px solid #ffffff36;box-shadow:0 6px 24px #10090055;font-size:14px;line-height:1.2}
+#showbar button{height:36px;border-radius:24px;flex-shrink:0}
+#phase{margin-right:8px;display:flex;align-items:center;gap:9px}
+#phase:before{content:'';flex:none;width:7px;height:7px;background:#ff7954;border-radius:50%}
+#pauseTour{min-width:76px;padding:0 14px;font-weight:650;background:#60433a}
+#ownTour{width:34px}
+#showbar button:hover{background:#92412e}
+#ownTour svg{width:18px}
+dialog:has(#showbar:not([hidden])) #content{padding-bottom:100px}
+dialog #showbar:not([hidden]){left:calc(100% - min(245px,50%))}
+@media(max-width:400px){#showbar:not([hidden]){font-size:12px;padding-left:12px;gap:2px}#phase{gap:6px}#pauseTour{padding:0 8px;min-width:62px}}
+@media(max-width:360px){.heroBtns .red{padding-inline:11px}.heroBtns{gap:10px}#startTour{gap:4px}}
+
+#menu,#set{scroll-margin-top:0}
+[data-theme=dark] .fav{color:#e4d7c3;background:#1918169c}[data-theme=dark] .fav:hover{background:#191816}[data-theme=dark] .fav.active svg{color:#ff735b;fill:#ff735b}

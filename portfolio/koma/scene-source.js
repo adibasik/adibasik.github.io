@@ -139,13 +139,35 @@ window.komaView=host=>{
   camera.updateProjectionMatrix();render()
  }
  new ResizeObserver(resize).observe(host);resize();
- host.onpointerdown=e=>{host.setPointerCapture(e.pointerId);start=[e.clientX,e.clientY,yaw,tilt]};
+ let flight;
+ host.onpointerdown=e=>{cancelAnimationFrame(flight);host.setPointerCapture(e.pointerId);start=[e.clientX,e.clientY,yaw,tilt]};
  host.onpointermove=e=>{if(!start)return;yaw=start[2]-(e.clientX-start[0])*.009;tilt=Math.min(1.565,Math.max(.25,start[3]+(e.clientY-start[1])*.007));render()};
  host.onlostpointercapture=host.onpointercancel=host.onpointerup=()=>start=null;
- function rotate(n){if(n){yaw+=n*pi/8;if(tilt>1.55)tilt=.87}else{yaw=0;tilt=tilt>1.55?.87:1.565}render()}
+ function rotate(n){
+  cancelAnimationFrame(flight);
+  const a=yaw,b=tilt,toA=n?a+n*pi/8:0,toB=n?(b>1.55?.87:b):(b>1.55?.87:1.565);
+  const begin=performance.now(),duration=matchMedia('(prefers-reduced-motion: reduce)').matches?0:780;
+  function tick(now){
+   const t=duration?Math.min(1,(now-begin)/duration):1;
+   const f=t*t*(3-2*t);
+   yaw=a+(toA-a)*f;tilt=b+(toB-b)*f;render();
+   if(t<1)flight=requestAnimationFrame(tick)
+  }
+  tick(begin)
+ }
  host.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();rotate(e.key==='ArrowLeft'?-1:1)}};
- return {rotate,update(rows){rows.forEach((value,k)=>{
+ return {rotate,home(){cancelAnimationFrame(flight);yaw=-.48;tilt=.87;render()},update(rows){rows.forEach((value,k)=>{
    const layer=layers[k];if(layer.userData.value===value)return;
+   if(layer.userData.value!=null&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    cancelAnimationFrame(layer.userData.frame);
+    const begin=performance.now();
+    function settle(now){
+     const t=Math.max(0,Math.min(1,(now-begin-k*60)/480));
+     layer.position.y=.48*Math.pow(1-t,2);render();
+     if(t<1)layer.userData.frame=requestAnimationFrame(settle)
+    }
+    layer.userData.frame=requestAnimationFrame(settle)
+   }
    layer.clear();layer.userData.value=value;
    for(let j=0;j<4;j++){
     let piece=roll(value);piece.position.set((j-1.5)*1.22,0,(k-1)*1.22);

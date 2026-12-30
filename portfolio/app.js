@@ -27,9 +27,9 @@ function expand(full){
  $('#size use').setAttribute('href',full?'#shrink':'#expand');
  $('#size').setAttribute('aria-label',full?'Свернуть':'Развернуть');
 }
-$('#previewKoma').onclick=$('#openKoma').onclick=()=>launch('koma');
+$('#previewKoma').onclick=$('#openKoma').onclick=()=>launch('koma','?tour');
 $('#jumpBox').onclick=()=>launch('koma','#set');
-$('#previewDesk').onclick=$('#openDesk').onclick=()=>launch('desk');
+$('#previewDesk').onclick=$('#openDesk').onclick=()=>launch('desk','?tour');
 $('#handsOn').onclick=()=>launch('desk','?manual');
 for(const shots of document.querySelectorAll('.shots')){
  const images=[...shots.querySelectorAll('img')];

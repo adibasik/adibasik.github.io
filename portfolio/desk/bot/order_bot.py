@@ -6,6 +6,7 @@ from pathlib import Path
 import re
 import secrets
 import sqlite3
+import tempfile
 import time
 from urllib import request, error
 
@@ -17,8 +18,16 @@ LOCAL = dt.timezone(dt.timedelta(hours=3))
 
 
 class Shop:
-    def __init__(self, path, managers):
+    def __init__(self, path, managers, owner=None, workbook=None):
         self.managers = managers
+        self.owner = owner
+        self.workbook = Path(workbook) if workbook else None
+        self.dirty = bool(workbook)
+        if self.workbook:
+            if self.workbook.suffix.lower() != ".xlsx":
+                raise ValueError("ORDER_XLSX должен указывать на файл .xlsx")
+            from openpyxl import Workbook
+            self.make_book = Workbook
         self.db = sqlite3.connect(path)
         self.db.row_factory = sqlite3.Row
         self.db.executescript("""
@@ -71,6 +80,42 @@ class Shop:
                         (row["id"], row["status"], uid))
         self.show(row["customer"], row)
         self.show(row["manager"], row, True)
+        if self.owner and self.owner != row["manager"] and row["status"] == 0:
+            self.send(self.owner, f"Новый заказ №{row['id']} · {row['bouquet']} · {row['price']} ₽\n"
+                                 f"Самовывоз · {row['branch']} · {row['pickup']}")
+        self.dirty = bool(self.workbook)
+
+    def sync_excel(self):
+        """Rebuild the report from committed data. Retry if Excel holds a lock."""
+        if not self.dirty:
+            return
+        from openpyxl.styles import Font, PatternFill
+        book = self.make_book()
+        sheet = book.active
+        sheet.title = "Заказы"
+        sheet.append(["№", "Букет", "Сумма, ₽", "Статус", "Филиал", "Самовывоз"])
+        for cell, width in zip(sheet[1], (10, 20, 15, 16, 20, 28)):
+            cell.font = Font(bold=True, color="FFFFFF")
+            cell.fill = PatternFill("solid", fgColor="156444")
+            sheet.column_dimensions[cell.column_letter].width = width
+        for row in self.db.execute("SELECT id,bouquet,price,status,branch,pickup FROM orders ORDER BY id"):
+            sheet.append([row["id"], row["bouquet"], row["price"], STATES[row["status"]],
+                          row["branch"], row["pickup"]])
+        sheet.freeze_panes = "A2"
+        sheet.auto_filter.ref = sheet.dimensions
+        tmp = None
+        try:
+            with tempfile.NamedTemporaryFile(dir=self.workbook.parent, suffix=".xlsx", delete=False) as handle:
+                tmp = Path(handle.name)
+            book.save(tmp)
+            tmp.replace(self.workbook)
+            self.dirty = False
+        except OSError:
+            print("Не удалось обновить Excel. Проверьте путь и закройте файл. Бот повторит запись.")
+        finally:
+            book.close()
+            if tmp:
+                tmp.unlink(missing_ok=True)
 
     def dispatch(self, uid, data, callback):
         if self.managers == (0, 0) and (callback or data != "/id"):
@@ -188,7 +233,10 @@ def main():
     if ids != ["0", "0"] and (len(ids) != 2 or not all(i.strip().isdigit() and int(i) for i in ids)):
         raise SystemExit("Задайте ORDER_MANAGERS с двумя ID флористов через запятую.")
     path = Path(os.environ.get("ORDER_DB", "orders.sqlite3"))
-    shop = Shop(path, tuple(map(int, ids)))
+    owner = os.environ.get("ORDER_OWNER", "").strip()
+    if owner and (not owner.isdecimal() or int(owner) < 1):
+        raise SystemExit("ORDER_OWNER должен содержать числовой ID владельца.")
+    shop = Shop(path, tuple(map(int, ids)), int(owner) if owner else None, os.getenv("ORDER_XLSX"))
 
     def api(method, payload):
         req = request.Request("https://api.telegram.org/bot" + token + "/" + method,
@@ -203,6 +251,7 @@ def main():
     offset = None
     while True:
         try:
+            shop.sync_excel()
             shop.flush(api)
             args = {"timeout": 12, "allowed_updates": ["message", "callback_query"]}
             if offset is not None:

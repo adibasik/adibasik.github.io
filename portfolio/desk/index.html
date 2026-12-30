@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="ru">
 <head>
-<meta name="color-scheme" content="only light">
+<meta name="color-scheme" content="only dark">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Order Desk · Telegram-бот цветочной мастерской</title>
 <meta name="description" content="Пример автоматизации цветочной мастерской. Соберите заказ в чате, проверьте запись в базе и ответьте от лица флориста.">
-<link rel="icon" href="bloom.svg"><link rel="stylesheet" href="desk.css">
-<script defer src="desk.js"></script>
+<link rel="icon" href="bloom.svg"><link rel="stylesheet" href="desk.css?v=3">
+<script defer src="../player.js?v=1"></script><script defer src="book.js?v=1"></script><script defer src="desk.js?v=3"></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -28,22 +28,26 @@
 <button id="restart" title="Пройти показ заново" aria-label="Пройти показ заново"><svg><use href="#again"/></svg></button>
 </div></header>
 <div id="guide"><b id="stage">01 / 06</b><div class="bar"><i></i></div><span id="hint" aria-live="polite">Выбери букет в чате</span></div>
-<nav id="mobile" aria-label="Область демо"><button data-pane="client">Telegram</button><button data-pane="office">Мастерская</button></nav>
+<nav id="mobile" aria-label="Область демо"><button data-pane="client">Telegram</button><button data-pane="office">Excel · Владелец</button></nav>
 <main data-view="client">
 <section class="chat" aria-label="Симуляция Telegram">
-<div class="chathead"><img src="bloom.svg" width="42" height="42" alt=""><div><h2>Лист · цветы</h2><small>бот</small></div><span class="telegram"><svg><use href="#plane"/></svg>Telegram</span></div>
+<div class="chathead"><img src="bloom.svg" width="42" height="42" alt=""><div><h2>Лист · цветы</h2><small id="presence">бот</small></div><button id="findChat" aria-label="Поиск в переписке"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg></button><button id="chatMore" aria-label="Команды бота"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.1"/><circle cx="12" cy="12" r="1.1"/><circle cx="12" cy="19" r="1.1"/></svg></button></div>
+<form id="chatSearch" hidden><input type="search" aria-label="Найти сообщение" placeholder="Найти в чате"><output></output><button aria-label="Следующее совпадение">↓</button><button type="button" aria-label="Закрыть поиск">×</button></form>
 <div id="history" role="log" aria-label="Чат"><div class="date">Сегодня</div></div>
-<div class="composer"><button data-action="new">Новый заказ</button><button data-action="my">Мои заказы</button></div>
+<div class="composer">
+<div id="commands" hidden><button data-action="new"><b>/start</b> Новый заказ</button><button data-action="my"><b>/my</b> Мои заказы</button></div>
+<button id="menuChat" aria-expanded="false" aria-controls="commands"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Меню</button>
+<form id="send"><input autocomplete="off" aria-label="Сообщение боту" maxlength="160" placeholder="Сообщение"><button type="submit" aria-label="Отправить"><svg><use href="#plane"/></svg></button></form>
+</div>
 </section>
 <section class="office">
-<div class="officehead"><h1>Мастерская</h1><span class="operator"><i></i> Флорист</span></div>
+<div class="officehead"><b class="excelMark" aria-hidden="true">X</b><h1>Заказы.xlsx</h1><button id="xlsx" title="Скачать заказы в Excel"><svg><use href="#exportIcon"/></svg> XLSX</button></div>
 <nav id="tabs" aria-label="Разделы мастерской">
-<button data-tab="orders"><svg><use href="#task"/></svg>Заказы</button>
-<button data-tab="db"><svg><use href="#db"/></svg>База</button>
+<button data-tab="db"><svg><use href="#db"/></svg>Excel</button>
+<button data-tab="orders"><svg><use href="#task"/></svg>Карточки</button>
 <button data-tab="log"><svg><use href="#bolt"/></svg>События</button></nav>
 <div id="board"></div></section>
 </main>
 <footer><span id="storage">Демо в браузере</span><button id="reset">Сбросить демо</button></footer>
 <dialog><h2>Начать заново?</h2><p>Все заказы этого демо в данном браузере будут заменены тремя примерами.</p><div><button id="cancel">Отмена</button><button id="erase">Сбросить</button></div></dialog>
-<div id="cursor" hidden aria-hidden="true"><svg viewBox="0 0 32 36"><path d="M3 3 27 19 16 20 11 31Z" fill="#13192d" stroke="#fff" stroke-width="2.3" stroke-linejoin="round"/></svg><span></span></div>
 </body></html>

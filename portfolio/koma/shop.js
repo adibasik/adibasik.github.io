@@ -11,10 +11,6 @@ $('#theme').onclick=()=>{
  const t=document.documentElement.dataset.theme==='dark'?'light':'dark';
  theme(t);try{localStorage.setItem('koma-theme',t)}catch{}
 };
-matchMedia('(prefers-color-scheme: dark)').onchange=e=>{
- try{if(localStorage.getItem('koma-theme'))return}catch{}
- theme(e.matches?'dark':'light')
-};
 const menu=[
  ['Филадельфия',720,260,'Лосось, сливочный сыр, огурец, авокадо'],
  ['Калифорния',640,230,'Снежный краб, икра тобико, авокадо, огурец'],
@@ -31,10 +27,11 @@ const rub=n=>n.toLocaleString('ru-RU')+' ₽';
 const icon=n=>'<svg aria-hidden="true"><use href="#'+n+'"/></svg>';
 const photo=i=>'<span class="photo" style="--x:'+i%3*50+'%;--y:'+Math.floor(i/3)*50+'%"></span>';
 const portion=i=>(i<6?8:2)+' шт. · '+menu[i][2]+' г';
+const tourPage=new URLSearchParams(location.search).has('tour');
 const storage='koma-basket-v1';
 let cart={},favorites=[],rows=[0,2,3],filter=0,mode='delivery',q=1,timeout,viewer;
 try{
- const saved=JSON.parse(localStorage.getItem(storage));
+ const saved=!tourPage&&JSON.parse(localStorage.getItem(storage));
  if(saved){
    for(const [k,v] of Object.entries(saved.cart))if(/^([0-8]|s[0-5]{3})$/.test(k)&&Number.isInteger(v)&&v>0&&v<=99)cart[k]=v;
    favorites=saved.favorites.filter(i=>Number.isInteger(i)&&menu[i]);
@@ -44,7 +41,7 @@ try{
 const subTotal=()=>Object.entries(cart).reduce((a,[k,n])=>a+price(k)*n,0);
 const price=k=>String(k)[0]==='s'?[...k.slice(1)].reduce((a,i)=>a+menu[i][1]/2,0):menu[k][1];
 function save(){
- try{localStorage.setItem(storage,JSON.stringify({cart,favorites,rows}))}catch{}
+ if(!tourPage)try{localStorage.setItem(storage,JSON.stringify({cart,favorites,rows}))}catch{}
  $('#count').textContent=Object.values(cart).reduce((a,b)=>a+b,0);
  $('#saved').classList.toggle('active',favorites.length>0)
 }
@@ -175,7 +172,7 @@ function fallback(){
  viewer.update(rows)
 }
 function loadView(){
- const script=document.createElement('script');script.src='view.js';script.onerror=fallback;
+ const script=document.createElement('script');script.src='view.js?v=2';script.onerror=fallback;
  script.onload=()=>{try{viewer=window.komaView($('#scene'));viewer.update(rows)}catch{fallback()}};
  document.body.append(script)
 }

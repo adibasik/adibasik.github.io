@@ -18,10 +18,10 @@ function bouquet(i){
  let petals=Array.from({length:9},(_,k)=>'<ellipse rx="5.6" ry="9.5" cy="-7" fill="'+color+'" transform="rotate('+(k*40)+')"/>').join('');
  flowers+='<g transform="translate('+x+' '+y+') scale('+r+')">'+petals+'<circle r="6" fill="'+(i===1?'#ba2c58':'#c27712')+'"/><circle r="3" fill="#ffdb59"/></g>'
  });
- return '<path fill="#196147" d="M0 50Q-12 30-45-24Q-20-20-7 11Q-19-9 10-45L13 5Q15-9 45-31Z"/><path fill="#a2c153" d="M0 54Q-12 33-49 10Q-28 1-13 18L-21-43Q-3-24 0 7Q20-31 34-32L18 17Q26 2 49 9Z"/><path fill="#fff9db" d="M-41 0 11 63 42-3Z"/>'+flowers+'<path d="M-37 14 12 61 24 30Z" fill="#fff5cd"/><path d="M38 10-17 42-7 63Z" fill="#e2bb8a"/><path d="M-8 39 9 44M1 43-16 60M1 43 23 55" stroke="#3758bf" fill="none" stroke-width="4"/>'
+ return '<path fill="#196147" d="M0 50Q-12 30-45-24Q-20-20-7 11Q-19-9 10-45L13 5Q15-9 45-31Z"/><path fill="#a2c153" d="M0 54Q-12 33-49 10Q-28 1-13 18L-21-43Q-3-24 0 7Q20-31 34-32L18 17Q26 2 49 9Z"/><path fill="#b6a282" d="M-41 0 11 63 42-3Z"/>'+flowers+'<path d="M-37 14 12 61 24 30Z" fill="#ead9ba"/><path d="M38 10-17 42-7 63Z" fill="#e2bb8a"/><path d="M-8 39 9 44M1 43-16 60M1 43 23 55" stroke="#3758bf" fill="none" stroke-width="4"/>'
 }
 function illustration(){
- return '<svg viewBox="0 0 340 119" aria-hidden="true" style="background:#fbe2d2"><rect width="340" height="119" fill="#fbe2d2"/><path d="M0 80Q165 46 340 85v40H0" fill="#f2bc9e"/>'+[0,1,2].map((i)=>'<g transform="translate('+(60+i*110)+' 48) rotate('+((i-1)*11)+')">'+bouquet(i)+'</g>').join('')+'</svg>'
+ return '<svg viewBox="0 0 340 119" aria-hidden="true" style="background:#293e46"><rect width="340" height="119" fill="#293e46"/><path d="M0 80Q165 46 340 85v40H0" fill="#1c3238"/>'+[0,1,2].map((i)=>'<g transform="translate('+(60+i*110)+' 48) rotate('+((i-1)*11)+')">'+bouquet(i)+'</g>').join('')+'</svg>'
 }
 let orders=[],db,local=true;
 function seed(){
@@ -57,8 +57,8 @@ async function load(){
  if(!orders.length){orders=seed();persist()}
  storageLabel()
 }
-let draft={},active,stage=0,section='orders',filter='all',mode='manual',substep=0,track=0;
-const chat=$('#history'),board=$('#board'),cursor=$('#cursor');
+let draft={},active,stage=0,section='db',filter='all',mode='manual',session=0;
+const chat=$('#history'),board=$('#board');
 const hints=['Клиент выбирает букет в Telegram','Филиал определяет, кто получит заказ','Клиент выбирает время самовывоза','Подтверждение сохраняет заказ в базе','Флорист берёт заказ в работу','Флорист отмечает готовность букета','Бот сообщил клиенту о готовности'];
 function guide(n,text){
  stage=n;$('#hint').textContent=text||hints[n];
@@ -68,14 +68,35 @@ function guide(n,text){
 function pane(view){
  $('main').dataset.view=view;
  all('[data-pane]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.pane===view)));
- if(view==='client')chat.scrollTop=chat.scrollHeight
+ if(view==='client')chat.scrollTop=chat.scrollHeight;else if($('.gridView'))$('.gridView').scrollTop=$('.gridView').scrollHeight
+}
+let pending=null;
+function bottom(snap=false){
+ chat.scrollTo({top:chat.scrollHeight,behavior:snap||reduce.matches?'instant':'smooth'})
+}
+function clearReply(){
+ if(pending)clearTimeout(pending);
+ pending=null;$('.typing')?.remove();$('#presence').textContent='бот'
+}
+function respond(text,buttons){
+ clearReply();const current=session;
+ function deliver(){
+  clearReply();if(session!==current)return;
+  message(text);if(buttons)keys(buttons)
+ }
+ if(reduce.matches){deliver();return}
+ pending=setTimeout(()=>{
+  $('#presence').textContent='печатает…';
+  chat.insertAdjacentHTML('beforeend','<div class="typing"><i></i><i></i><i></i></div>');bottom();
+  pending=setTimeout(deliver,Math.min(840,390+text.length*6))
+ },170)
 }
 function message(text,mine=false,hero=false){
  let el=document.createElement('div');el.className='message'+(mine?' mine':'')+(hero?' greeting':'');
- const time='<time>'+clock(Date.now())+(mine?' ✓✓':'')+'</time>';
+ const time='<time>'+clock(Date.now())+(mine?'<svg viewBox="0 0 20 12"><path d="m1 6 4 4 9-9M9 9l1 1 9-9"/></svg>':'')+'</time>';
  if(hero)el.innerHTML=illustration()+'<div>'+text+time+'</div>';
  else{el.textContent=text;el.insertAdjacentHTML('beforeend',time)}
- chat.append(el);chat.scrollTop=chat.scrollHeight
+ chat.append(el);bottom()
 }
 function keys(choices){
  $('.keys')?.remove();
@@ -86,34 +107,30 @@ function keys(choices){
  if(action==='yes')b.className='confirm';
  el.append(b)
  }
- chat.append(el);chat.scrollTop=chat.scrollHeight
+ chat.append(el);bottom()
 }
 function start(){
- draft={};guide(0);pane('client');
+ clearReply();session++;draft={};guide(0);pane('client');
  chat.innerHTML='<div class="date">Сегодня</div>';
- message('<b>Добро пожаловать в «Лист»!</b>\nКакой букет собрать на завтра?',false,true);
- keys(items.map((n,i)=>['p'+i,n,prices[i]]))
+ message('/start',true);message('<b>Добро пожаловать в «Лист»!</b>\nКакой букет собрать на завтра?',false,true);
+ keys(items.map((n,i)=>['p'+i,n,prices[i]]));bottom(true)
 }
 function choose(k){
  $('.keys')?.remove();
  let i=Number(k[1]);
  if(k[0]==='p'){
-  draft.product=i;message(items[i],true);message('Где тебе удобно забрать букет?');
-  keys(shops.map((n,j)=>['b'+j,n]));guide(1)
+  draft.product=i;message(items[i],true);respond('Где тебе удобно забрать букет?',shops.map((n,j)=>['b'+j,n]));guide(1)
  }else if(k[0]==='b'){
-  draft.branch=i;message(shops[i],true);message('Выбери время на завтра.');
-  keys(slots.map((n,j)=>['t'+j,n]));guide(2)
+  draft.branch=i;message(shops[i],true);respond('Выбери время на завтра.',slots.map((n,j)=>['t'+j,n]));guide(2)
  }else if(k[0]==='t'){
-  draft.slot=i;draft.date=tomorrow();message(slots[i],true);message('Проверим заказ?\n'+summary(draft)+'\n'+pickup(draft));
-  keys([['yes','Подтвердить заказ'],['back','Начать заново']]);guide(3)
+  draft.slot=i;draft.date=tomorrow();message(slots[i],true);respond('Проверим заказ?\n'+summary(draft)+'\n'+pickup(draft),[['yes','Подтвердить заказ'],['back','Начать заново']]);guide(3)
  }else if(k==='back'){start()}
  else if(k==='yes'&&stage===3){
   let time=Date.now();
-  const o={...draft,id:orders[0].id+1,status:0,events:[{time,text:'Заказ добавлен в базу'},{time,text:'Назначен флорист · '+florists[draft.branch]},{time,text:'Подтверждение отправлено в чат'}]};
+  const o={...draft,id:orders[0].id+1,status:0,events:[{time,text:'Заказ добавлен в базу'},{time,text:'Назначен флорист · '+florists[draft.branch]},{time,text:'Строка добавлена в таблицу Excel'},{time,text:'Уведомление владельцу в Telegram'},{time,text:'Подтверждение отправлено в чат'}]};
   orders.unshift(o);active=o.id;draft={};persist(o);
-  message('Подтверждаю',true);message('Заказ №'+o.id+' оформлен. Флорист '+florists[o.branch]+' сообщит, когда он будет готов.');
-  keys([['office','Открыть мастерскую →']]);section='orders';filter='all';render();guide(4)
- }else if(k==='office'){pane('office');section='orders';filter='all';active=orders[0].id;render()}
+  message('Подтверждаю',true);respond('Заказ №'+o.id+' оформлен. Флорист '+florists[o.branch]+' сообщит, когда он будет готов.',[['office','Посмотреть в Excel →']]);section='db';ownerOpen=false;filter='all';render(true);guide(4,'Бот добавляет строку в Excel')
+ }else if(k==='office'){pane('office');section='db';filter='all';active=orders[0].id;render(!!$('#mobile').offsetWidth)}
 }
 function change(o,status){
  if(!o||o.status>=2||(status!==3&&status!==o.status+1))return;
@@ -122,7 +139,7 @@ function change(o,status){
  o.events.push({time,text:'Статус · '+states[status]},{time,text:'Уведомление отправлено в чат'});
  persist(o);render();
  const texts=['','в работе. Флорист собирает букет.','готов! Самовывоз · '+pickup(o)+'.','отменён.'];
- if(!o.sample)message('Заказ №'+o.id+' '+texts[status]);
+ if(!o.sample){clearReply();message('Заказ №'+o.id+' '+texts[status])}
  if(o.id===orders[0].id&&stage>=4){
   guide(status===1?5:6,status===3?'Заказ отменён. Можно создать новый.':null);
   if(status>=2){$('.keys')?.remove();keys([['back','Заказать ещё']]);if(mode!=='auto')pane('client')}
@@ -131,13 +148,69 @@ function change(o,status){
 const badge=o=>'<span class="tag s'+o.status+'">'+states[o.status]+'</span>';
 function orderCard(o){
  const selected=active===o.id;
- return `<article class="order ${selected?'active':''}"><button class="row" data-order="${o.id}" aria-expanded="${selected}"><span class="thumb" style="background:${['#e1edfb','#ffe5eb','#ffecd2'][o.product]}"><svg viewBox="-57 -51 114 119">${bouquet(o.product)}</svg></span>
+ return `<article class="order ${selected?'active':''}"><button class="row" data-order="${o.id}" aria-expanded="${selected}"><span class="thumb" style="background:${['#2a4057','#472e46','#493a27'][o.product]}"><svg viewBox="-57 -51 114 119">${bouquet(o.product)}</svg></span>
  <span class="info">№${o.id} · ${items[o.product]}<small>${shops[o.branch]} · ${slots[o.slot]}${o.sample?' · Пример':''}</small></span>${badge(o)}</button>
  ${selected?`<div class="detail"><div class="line"><small>Самовывоз</small>${o.date} · ${slots[o.slot]}</div>
  <div class="line"><small>Флорист</small>${florists[o.branch]}</div><div class="line"><small>Сумма</small><b>${money(prices[o.product])}</b></div>
  ${o.status<2?`<div class="tools"><button class="primary" data-change="${o.status+1}">${o.status===0?'Взять в работу':'Букет готов'}</button><button class="cancel" data-change="3">Отменить</button></div>`:''}</div>`:''}</article>`
 }
-function render(){
+const titles=['№','Букет','Сумма, ₽','Статус','Филиал','Дата','Время','Флорист'];
+const fields=o=>[o.id,items[o.product],prices[o.product],states[o.status],shops[o.branch],o.date,slots[o.slot],florists[o.branch]];
+let ownerOpen=false;
+function sheet(fresh){
+ const o=orders.find(o=>o.id===active)||orders[0];
+ active=o.id;
+ board.innerHTML=`<div class="formula"><output id="cell"></output><i>ƒx</i><output id="value"></output>
+ <input type="search" class="search" aria-label="Поиск по таблице" placeholder="Поиск"></div>
+ <div class="gridView"><table aria-label="Заказы"><thead><tr><th></th>${[...'ABCDEFGH'].map(l=>'<th>'+l+'</th>').join('')}</tr>
+ <tr><th>1</th>${titles.map(t=>'<th>'+t+'</th>').join('')}</tr></thead><tbody></tbody></table></div>
+ <div class="sheetFoot"><b>Заказы</b><span id="sum"></span><button id="export">${icon('exportIcon')} CSV</button></div>
+ <aside id="owner" aria-live="polite"></aside>`;
+ let results=[];
+ const newest=!o.sample&&o.id===orders[0].id;
+ const owner=$('#owner');
+ owner.className=fresh?'notify':'';
+ owner.innerHTML=`<button id="notice" aria-expanded="${ownerOpen}"><img width="42" height="42" src="bloom.svg" alt="">
+ <span><small>${icon('plane')} Telegram · Владелец <time>${clock(o.events.at(-1).time)}</time></small>
+ <b>${o.sample?'Пример':o.status===0?'Новый заказ':states[o.status]} №${o.id} · ${summary(o)}</b>
+ <span>${pickup(o)}</span></span><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
+ <div id="actions" ${ownerOpen?'':'hidden'}><p>Флорист · ${florists[o.branch]}　 ${states[o.status]}</p>
+ ${o.status<2?`<div class="tools"><button class="primary" data-change="${o.status+1}">${o.status===0?'Взять в работу':'Букет готов'}</button><button class="cancel" data-change="3">Отменить</button></div>`:''}</div>`;
+ $('#notice').onclick=()=>{
+  ownerOpen=!ownerOpen;$('#actions').hidden=!ownerOpen;$('#notice').setAttribute('aria-expanded',ownerOpen);
+  board.scrollTop=board.scrollHeight
+ };
+ const grid=$('.gridView');
+ function select(td){
+  $('.current')?.classList.remove('current');
+  $('#cell').value=td?String.fromCharCode(64+td.cellIndex)+td.parentElement.rowIndex:'';
+  $('#value').value=td?.textContent||'';
+  td?.classList.add('current')
+ }
+ grid.onclick=e=>{
+  const td=e.target.closest('td');if(!td)return;
+  select(td)
+ };
+ $('.search').oninput=()=>{
+  const q=$('.search').value.toLowerCase().trim();
+  results=orders.filter(row=>fields(row).join(' ').toLowerCase().includes(q)).reverse();
+  $('tbody').innerHTML=results.map((row,i)=>`<tr class="${row.id===active?'selected':''} ${fresh&&newest&&row.id===active&&!q?'writing':''}"><th>${i+2}</th>${fields(row).map((v,j)=>'<td style="--column:'+j+'">'+(j===3?badge(row):j===2?money(v):v)+'</td>').join('')}</tr>`).join('')||'<tr><th>2</th><td colspan="8">Совпадений нет</td></tr>';
+  const total=results.reduce((a,r)=>a+(r.status===3?0:prices[r.product]),0);
+  $('#sum').textContent=results.length+' · '+money(total);
+  $('#export').disabled=$('#xlsx').disabled=!results.length;
+  select($('tr.selected td:nth-child(3)')||$('tbody td'));
+  grid.scrollTop=grid.scrollHeight
+ };
+ $('.search').oninput();
+ $('#xlsx').onclick=()=>downloadBook([titles,...results.map(fields)]);
+ $('#export').onclick=()=>{
+  const text='\ufeff'+[titles,...results.map(fields)].map(row=>row.join(';')).join('\r\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/csv;charset=utf-8'}));a.download='order-desk.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
+ }
+}
+
+function render(fresh=false){
+ board.classList.toggle('workbook',section==='db');$('#xlsx').hidden=section!=='db';
  all('[data-tab]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.tab===section)));
  const valid=orders.filter(o=>o.status!==3);
  if(section==='orders'){
@@ -146,77 +219,90 @@ function render(){
  <div class="top"><h3>Заказы · ${shown.length}</h3><select aria-label="Статус заказа" id="filter"><option value="all">Все статусы</option>${states.map((s,i)=>'<option value="'+i+'" '+(String(i)===filter?'selected':'')+'>'+s+'</option>').join('')}</select></div>
  ${shown.map(orderCard).join('')||'<p class="hint">Заказов с таким статусом пока нет.</p>'}`;
  $('#filter').onchange=e=>{filter=e.target.value;render()};
- }else if(section==='db'){
- board.innerHTML=`<div class="top"><h3>База заказов · ${orders.length}</h3><button class="primary" id="export">${icon('exportIcon')} CSV</button></div>
- <p class="hint">Заказы хранятся ${local?'в IndexedDB этого браузера':'в памяти вкладки'}. Данные демо не отправляются в Telegram.</p>
- <input type="search" class="search" placeholder="Номер, букет, филиал или флорист" aria-label="Поиск по базе">
- <div class="dbWrap"><table><thead><tr><th>Номер</th><th>Букет</th><th>Статус</th><th>Сумма</th><th>Самовывоз</th><th>Флорист</th></tr></thead><tbody></tbody></table></div>`;
- const cells=o=>['№'+o.id,items[o.product],states[o.status],prices[o.product],pickup(o),florists[o.branch]];
- let results;
- $('.search').oninput=()=>{
-  results=orders.filter(o=>cells(o).join(' ').toLowerCase().includes($('.search').value.toLowerCase().trim()));
-  $('tbody').innerHTML=results.map(o=>'<tr>'+cells(o).map((v,i)=>'<td>'+(i===2?badge(o):v)+'</td>').join('')+'</tr>').join('')||'<tr><td colspan="6">Совпадений нет</td></tr>';
-  $('#export').disabled=!results.length
- };$('.search').oninput();
- $('#export').onclick=()=>{
-  const text='\ufeffНомер;Букет;Статус;Сумма;Самовывоз;Флорист\r\n'+results.map(o=>cells(o).join(';')).join('\r\n');
-  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/csv;charset=utf-8'}));a.download='order-desk.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
- }
- }else{
+ }else if(section==='db'){sheet(fresh)}else{
  const events=orders.flatMap(o=>o.events.map((e,i)=>({...e,i,o}))).sort((a,b)=>b.time-a.time||b.i-a.i);
  board.innerHTML='<h3>История действий</h3><p class="hint">Филиал определяет флориста. При смене статуса бот уведомляет клиента.</p>'+events.map(({time,text,o})=>`<div class="log">${icon(text.includes('базу')?'db':'bolt')}<div class="info">${text}<small>№${o.id} · ${items[o.product]}${o.sample?' · Пример':''}</small></div><time>${clock(time)}</time></div>`).join('')
  }
- board.scrollTop=0
+ board.scrollTop=0;
+ if(!reduce.matches&&section!=='db')board.animate([{opacity:.55,transform:'translateY(5px)'},{opacity:1,transform:'none'}],{duration:280,easing:'ease-out'})
 }
-function control(state){
- mode=state;track++;cursor.hidden=true;
- all('.aim').forEach(el=>el.classList.remove('aim'));
- $('#tour').innerHTML=icon(mode==='auto'?'pause':'play')+'<span>'+({auto:'Пауза',paused:'Дальше',manual:'Автопоказ',ended:'Повторить'})[mode]+'</span>';
- $('#manual').setAttribute('aria-label','Перейти в ручной режим');
- $('#tour').setAttribute('aria-pressed',String(mode!=='manual'));
- $('#manual').setAttribute('aria-pressed',String(mode==='manual'))
-}
-function manual(){
- if(mode!=='manual'){control('manual');if(stage===6)guide(6,'Создай новый заказ или открой базу')}
-}
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');
 function restart(){
- substep=0;section='orders';filter='all';active=orders[0].id;render();start()
+ $('#commands').hidden=true;$('#menuChat').setAttribute('aria-expanded','false');
+ $('#send input').value='';section='db';filter='all';ownerOpen=false;active=orders[0].id;render();start();closeSearch()
 }
-const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
-const targets=['[data-chat=p1]','[data-chat=b1]','[data-chat=t2]','[data-chat=yes]','[data-chat=office]','[data-tab=db]','[data-tab=orders]','[data-change="1"]','[data-change="2"]','[data-tab=log]','[data-pane=client]'];
-const labels=['Клиент выбирает букет','Клиент выбирает филиал','Клиент выбирает время','Бот проверяет заказ','Заказ передан в мастерскую','Проверяем запись в базе','Возвращаемся к заказу','Флорист начинает сборку','Флорист отмечает готовность','Проверяем журнал уведомлений','Клиент видит ответ в чате'];
-const motion=matchMedia('(prefers-reduced-motion: reduce)');
-async function play(resume=false){
- control('auto');const token=track;
- if(!resume)restart();
- cursor.hidden=false;
- while(substep<targets.length){
-  const n=substep;let b=$(targets[n]);
-  if(!b){manual();return}
-  if(n===10&&b.offsetWidth===0){pane('client');break}
-  $('#hint').textContent=labels[n];
-  await wait(n===0?1020:n===6||n===10?1750:970);
-  if(token!==track)return;
-  b.scrollIntoView({block:'nearest',inline:'nearest',behavior:'instant'});
-  const rect=b.getBoundingClientRect();
-  const dest='translate('+(rect.x+rect.width*.61)+'px,'+(rect.y+rect.height*.58)+'px)';
-  cursor.style.transition=motion.matches?'none':'transform .72s cubic-bezier(.27,.05,.22,1)';
-  cursor.style.transform=dest;
-  await wait(780);if(token!==track)return;
-  b.classList.add('aim');cursor.classList.remove('tap');void cursor.offsetWidth;cursor.classList.add('tap');
-  await wait(230);if(token!==track)return;
-  b.classList.remove('aim');b.click();substep++;
- }
- if(token===track){control('ended');guide(6,'Готово! Попробуй оформить заказ самостоятельно.')}
+const steps=[
+ ['[data-chat=p1]','Выбираем пионовый букет',1450],
+ ['[data-chat=b1]','Бот уточняет филиал',1340],
+ ['[data-chat=t2]','Заберём букет в 17:00',1250],
+ ['[data-chat=yes]','Проверяем состав и стоимость',1750],
+ ['[data-chat=office]','Бот добавляет заказ в Excel',1530],
+ ['#notice','Владелец получает уведомление',2300],
+ ['[data-change="1"]','Заказ принят в работу',1240],
+ ['[data-change="2"]','Флорист сообщает о готовности',1790],
+ ['[data-pane=client]','Клиент видит ответ в чате',1750]
+].map(([target,label,wait])=>({target,label,wait,skip:()=>['[data-pane=client]','[data-chat=office]'].includes(target)&&!$('#mobile').offsetWidth}));
+function intro(){
+ restart();
+ chat.innerHTML='<div class="aboutBot"><img width="66" height="66" src="bloom.svg" alt=""><b>Что умеет этот бот?</b>Помогу выбрать букет, оформить самовывоз и узнать, когда заказ будет готов.</div>';
 }
-document.addEventListener('pointerdown',e=>{if(!e.target.closest('#controls'))manual()},true);
-document.addEventListener('keydown',e=>{if(!e.target.closest('#controls'))manual()},true);
+steps.unshift(
+ {label:'Открываем чат с ботом',wait:460,perform:({animate,reduced})=>animate(reduced?30:830,t=>{
+  $('#send input').value='/start'.slice(0,Math.ceil(t*6))
+ })},
+ {target:'#send button',label:'Отправляем /start',wait:260}
+);
+function control(state){
+ if(state==='manual'&&$('.aboutBot')){$('#send input').value='';start()}
+ document.body.classList.toggle('paused',state==='paused');
+ mode=state==='playing'?'auto':state;
+ $('#tour').innerHTML=icon(mode==='auto'?'pause':'play')+'<span>'+({auto:'Пауза',paused:'Дальше',manual:'Автопоказ',ended:'Повторить'})[mode]+'</span>';
+ $('#tour').setAttribute('aria-pressed',String(mode!=='manual'));
+ $('#manual').setAttribute('aria-label','Перейти в ручной режим');
+ $('#manual').setAttribute('aria-pressed',String(mode==='manual'));
+ if(state==='ended'){pane('client');guide(6,'Заказ готов. Теперь попробуй сам.')}
+}
+const player=createWalkthrough({steps,reset:intro,onState:control,guard:'#controls',
+ onStep:({label})=>{$('#hint').textContent=label}
+});
+function manual(){player.stop()}
+function menu(open){
+ $('#commands').hidden=!open;$('#menuChat').setAttribute('aria-expanded',String(open))
+}
+const chatSearch=$('#chatSearch'),searchBox=$('#chatSearch input');
+let found=[],pos=0;
+function findMessage(){
+ $('.match')?.classList.remove('match');
+ $('#chatSearch output').textContent=searchBox.value?(found.length?pos+1+' / '+found.length:'0'):'';
+ const m=found[pos];if(m){m.classList.add('match');m.scrollIntoView({block:'center',behavior:reduce.matches?'instant':'smooth'})}
+}
+function closeSearch(){chatSearch.hidden=true;searchBox.value='';found=[];findMessage();bottom(true)}
+$('#findChat').onclick=()=>{if(!chatSearch.hidden){closeSearch();return}chatSearch.hidden=false;searchBox.focus()};
+$('#chatSearch button[type=button]').onclick=closeSearch;
+searchBox.oninput=()=>{pos=0;found=searchBox.value?all('.message').filter(m=>m.textContent.toLowerCase().includes(searchBox.value.toLowerCase())):[];findMessage()};
+chatSearch.onsubmit=e=>{e.preventDefault();pos=(pos+1)%(found.length||1);findMessage()};
+$('#chatMore').onclick=()=>menu($('#commands').hidden);
+$('#menuChat').onclick=()=>menu($('#commands').hidden);
+$('#send').onsubmit=e=>{
+ e.preventDefault();const input=$('#send input'),text=input.value.trim();if(!text||pending)return;
+ input.value='';menu(false);
+ const t=text.toLowerCase();
+ if(['/start','старт','заказ','новый заказ'].includes(t)){start();return}
+ if(['/my','мои заказы'].includes(t)){$('[data-action=my]').click();return}
+ const options=all('[data-chat]');
+ const match=options.find(b=>b.firstChild.textContent.toLowerCase().includes(t));
+ if(match){match.click();return}
+ const buttons=options.map(b=>[b.dataset.chat,b.firstChild.textContent, b.querySelector('strong')?prices[+b.dataset.chat[1]]:null]);
+ $('.keys')?.remove();message(text,true);
+ respond('Выбери вариант ниже или отправь /start для нового заказа.',buttons.length?buttons:[['back','Новый заказ']])
+};
 document.addEventListener('click',e=>{
+ if(!e.target.closest('#menuChat,#chatMore'))menu(false);
  const b=e.target.closest('button');if(!b)return;
  const d=b.dataset;
  if(d.chat)choose(d.chat);
  else if(d.pane)pane(d.pane);
- else if(d.tab){section=d.tab;render()}
+ else if(d.tab){section=d.tab;active??=orders[0].id;render()}
  else if(d.order){active=active===+d.order?null:+d.order;render()}
  else if(d.change)change(orders.find(o=>o.id===active),+d.change);
  else if(d.action==='new'){start()}
@@ -227,15 +313,14 @@ document.addEventListener('click',e=>{
   keys([['back','Оформить заказ']]);guide(0,'Список последних заказов')
  }
 });
-$('#tour').onclick=()=>mode==='auto'?control('paused'):play(mode==='paused');
+$('#tour').onclick=()=>player.toggle();
 $('#manual').onclick=()=>{manual();if(stage===6)start()};
-$('#restart').onclick=()=>play();
+$('#restart').onclick=()=>player.play();
 $('#reset').onclick=()=>{manual();$('dialog').showModal()};
 $('#cancel').onclick=()=>$('dialog').close();
 $('#erase').onclick=()=>{orders=seed();persist();restart();$('dialog').close()};
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&mode==='auto')control('paused')});
-window.addEventListener('resize',()=>{if(mode==='auto')control('paused')});
 load().then(()=>{
  control('manual');restart();
- if(!motion.matches&&!location.search.includes('manual')&&!document.hidden)play()
+ const params=new URLSearchParams(location.search);
+ if((!reduce.matches||params.has('tour'))&&!params.has('manual')&&!document.hidden)player.play()
 });

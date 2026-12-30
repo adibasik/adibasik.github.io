@@ -1,4 +1,6 @@
 import unittest
+import tempfile
+from pathlib import Path
 from order_bot import Shop
 
 
@@ -26,6 +28,37 @@ class BotTests(unittest.TestCase):
         for action in ("p1", "b1", "t2"):
             self.send(ref + ":" + action)
         return ref + ":yes"
+
+    def test_owner_and_excel(self):
+        from openpyxl import load_workbook
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "report.xlsx"
+            self.shop = Shop(":memory:", (20, 30), 40, path)
+            self.db = self.shop.db
+            self.addCleanup(self.db.close)
+            key = self.draft()
+            self.send(key)
+            self.send(key, repeat=True)
+            self.shop.sync_excel()
+            def rows():
+                book = load_workbook(path)
+                result = list(book["Заказы"].values)
+                book.close()
+                return result
+            self.assertEqual(len(rows()), 2)
+            self.assertEqual(rows()[1][:4], (1, "Пионовый", 3900, "Новый"))
+            self.send("order:1:1", 40)
+            self.send("order:1:1", 30)
+            self.send("order:1:2", 30)
+            self.shop.sync_excel()
+            self.assertEqual(rows()[1][3], "Готов")
+            sent = []
+            self.shop.flush(lambda name, payload: sent.append(payload))
+            owner = [r for r in sent if r["chat_id"] == 40]
+            self.assertEqual(len(owner), 2)
+            self.assertIn("Новый заказ №1", owner[0]["text"])
+            self.assertNotIn("reply_markup", owner[0])
+            self.assertIn("недоступно", owner[1]["text"])
 
     def test_duplicates_and_permissions(self):
         key = self.draft()

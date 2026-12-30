@@ -4,13 +4,15 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KOMA — суши, роллы и свой сет в 3D</title>
 <meta name="description" content="Интерактивное демо суши-бара KOMA. Выбери роллы, собери свой сет в 3D и проверь корзину.">
-<meta name="color-scheme" content="light dark"><meta name="theme-color" content="#faf7ef">
+<meta name="color-scheme" content="light dark"><meta name="theme-color" content="#191816">
 <script>
 try{if(['light','dark'].includes(localStorage.getItem('koma-theme')))document.documentElement.dataset.theme=localStorage.getItem('koma-theme')}catch{}
-if(!document.documentElement.dataset.theme)document.documentElement.dataset.theme=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'
+if(!document.documentElement.dataset.theme)document.documentElement.dataset.theme='dark'
 </script>
-<link rel="icon" href="mark.svg"><link rel="stylesheet" href="koma.css?v=2">
-<script defer src="shop.js?v=2"></script>
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="koma.css?v=3">
+<script defer src="../player.js?v=1"></script>
+<script defer src="shop.js?v=3"></script>
+<script defer src="walk.js?v=1"></script>
 </head>
 <body id="top">
 <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -36,7 +38,7 @@ if(!document.documentElement.dataset.theme)document.documentElement.dataset.them
 <div class="label"><i></i> Koma Sushi Club</div>
 <h1>Собери<br>свой <span>сет<svg viewBox="0 0 224 27" preserveAspectRatio="none" aria-hidden="true"><path d="M2 18Q96 -3 219 9L162 10Q103 10 6 21L197 4Q201 5 203 9L84 17L0 25Z"/></svg></span></h1>
 <p>Три ряда по четыре ролла. Выбери начинку для каждого и рассмотри сет в 3D.</p>
-<div class="heroBtns"><a class="pill red" href="#set"><svg><use href="#cube"/></svg>Собрать сет</a><a class="link" href="#menu">К меню <svg><use href="#arrow"/></svg></a></div>
+<div class="heroBtns"><a class="pill red" href="#set"><svg><use href="#cube"/></svg>Собрать сет</a><a class="link" id="startTour" href="?tour"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M10 8l6 4-6 4Z" fill="currentColor"/></svg>Автопоказ</a></div>
 </div>
 <div class="heroImg">
 <img src="hero.webp" alt="Ролл с лососем, авокадо и сливочным сыром" fetchpriority="high">
@@ -67,5 +69,6 @@ if(!document.documentElement.dataset.theme)document.documentElement.dataset.them
 </main>
 <footer><a href="#top" class="brand"><img src="mark.svg" alt="">KOMA</a><p>Демо-проект <a href="../" target="_top">adibasik</a>. Заказы и оплата отключены.</p><button data-act="delivery">Условия доставки</button></footer>
 <dialog aria-labelledby="modalTitle"><div id="content"></div></dialog>
+<aside id="showbar" hidden aria-label="Автопоказ"><span id="phase"></span><button id="pauseTour">Пауза</button><button id="ownTour" aria-label="Перейти в ручной режим"><svg><use href="#cross"/></svg></button></aside>
 <div id="toast" role="status"></div>
 </body></html>
