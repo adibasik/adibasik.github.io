@@ -163,7 +163,9 @@ window.komaView=host=>{
     const begin=performance.now();
     function settle(now){
      const t=Math.max(0,Math.min(1,(now-begin-k*60)/480));
-     layer.position.y=.48*Math.pow(1-t,2);render();
+     const drift=Math.pow(1-t,3);
+     layer.position.y=.86*drift;layer.position.x=(k%2?1:-1)*.84*drift;
+     layer.rotation.y=(k%2?1:-1)*.18*drift;render();
      if(t<1)layer.userData.frame=requestAnimationFrame(settle)
     }
     layer.userData.frame=requestAnimationFrame(settle)

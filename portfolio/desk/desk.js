@@ -21,7 +21,7 @@ function bouquet(i){
  return '<path fill="#196147" d="M0 50Q-12 30-45-24Q-20-20-7 11Q-19-9 10-45L13 5Q15-9 45-31Z"/><path fill="#a2c153" d="M0 54Q-12 33-49 10Q-28 1-13 18L-21-43Q-3-24 0 7Q20-31 34-32L18 17Q26 2 49 9Z"/><path fill="#b6a282" d="M-41 0 11 63 42-3Z"/>'+flowers+'<path d="M-37 14 12 61 24 30Z" fill="#ead9ba"/><path d="M38 10-17 42-7 63Z" fill="#e2bb8a"/><path d="M-8 39 9 44M1 43-16 60M1 43 23 55" stroke="#3758bf" fill="none" stroke-width="4"/>'
 }
 function illustration(){
- return '<svg viewBox="0 0 340 119" aria-hidden="true" style="background:#293e46"><rect width="340" height="119" fill="#293e46"/><path d="M0 80Q165 46 340 85v40H0" fill="#1c3238"/>'+[0,1,2].map((i)=>'<g transform="translate('+(60+i*110)+' 48) rotate('+((i-1)*11)+')">'+bouquet(i)+'</g>').join('')+'</svg>'
+ return '<img src="flowers.svg" width="660" height="244" alt="Цветочная мастерская Лист">'
 }
 let orders=[],db,local=true;
 function seed(){
@@ -63,11 +63,16 @@ const hints=['Клиент выбирает букет в Telegram','Филиа�
 function guide(n,text){
  stage=n;$('#hint').textContent=text||hints[n];
  $('#stage').textContent='0'+Math.min(n+1,6)+' / 06';
- $('.bar i').style.width=Math.min(100,(n+1)*100/6)+'%'
+ $('.bar i').style.transform='scaleX('+Math.min(1,(n+1)/6)+')';
+ all('#route li').forEach((el,k)=>el.dataset.state=n>k?'done':n===k?'now':'next')
 }
 function pane(view){
+ const was=$('main').dataset.view;
  $('main').dataset.view=view;
  all('[data-pane]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.pane===view)));
+ if(was!==view&&$('#mobile').offsetWidth&&!reduce.matches){
+  $(view==='client'?'.chat':'.office').animate([{opacity:.55,transform:'translateX('+(view==='client'?-12:12)+'px)'},{opacity:1,transform:'none'}],{duration:220,easing:'cubic-bezier(.23,1,.32,1)'})
+ }
  if(view==='client')chat.scrollTop=chat.scrollHeight;else if($('.gridView'))$('.gridView').scrollTop=$('.gridView').scrollHeight
 }
 let pending=null;
@@ -103,7 +108,7 @@ function keys(choices){
  let el=document.createElement('div');el.className='keys';
  for(let [action,label,price] of choices){
  const b=document.createElement('button');b.dataset.chat=action;b.textContent=label;
- if(price){let v=document.createElement('strong');v.textContent=money(price);b.append(v)}
+ if(price){b.style.setProperty('--petal',['#fff0c1','#ff99be','#ff9a49'][+action[1]]);let v=document.createElement('strong');v.textContent=money(price);b.append(v)}
  if(action==='yes')b.className='confirm';
  el.append(b)
  }
@@ -162,7 +167,7 @@ function sheet(fresh){
  active=o.id;
  board.innerHTML=`<div class="formula"><output id="cell"></output><i>ƒx</i><output id="value"></output>
  <input type="search" class="search" aria-label="Поиск по таблице" placeholder="Поиск"></div>
- <div class="gridView"><table aria-label="Заказы"><thead><tr><th></th>${[...'ABCDEFGH'].map(l=>'<th>'+l+'</th>').join('')}</tr>
+ <div class="gridView" tabindex="0" role="region" aria-label="Таблица заказов"><table aria-label="Заказы"><thead><tr><th></th>${[...'ABCDEFGH'].map(l=>'<th>'+l+'</th>').join('')}</tr>
  <tr><th>1</th>${titles.map(t=>'<th>'+t+'</th>').join('')}</tr></thead><tbody></tbody></table></div>
  <div class="sheetFoot"><b>Заказы</b><span id="sum"></span><button id="export">${icon('exportIcon')} CSV</button></div>
  <aside id="owner" aria-live="polite"></aside>`;
@@ -170,6 +175,9 @@ function sheet(fresh){
  const newest=!o.sample&&o.id===orders[0].id;
  const owner=$('#owner');
  owner.className=fresh?'notify':'';
+ if(fresh)owner.addEventListener('animationstart',e=>{
+  if(e.target===owner&&stage===4&&mode==='auto')$('#hint').textContent='Владелец получает уведомление'
+ },{once:true});
  owner.innerHTML=`<button id="notice" aria-expanded="${ownerOpen}"><img width="42" height="42" src="bloom.svg" alt="">
  <span><small>${icon('plane')} Telegram · Владелец <time>${clock(o.events.at(-1).time)}</time></small>
  <b>${o.sample?'Пример':o.status===0?'Новый заказ':states[o.status]} №${o.id} · ${summary(o)}</b>
@@ -189,7 +197,7 @@ function sheet(fresh){
  }
  grid.onclick=e=>{
   const td=e.target.closest('td');if(!td)return;
-  select(td)
+  $('tr.writing')?.classList.remove('writing');select(td)
  };
  $('.search').oninput=()=>{
   const q=$('.search').value.toLowerCase().trim();
@@ -199,7 +207,16 @@ function sheet(fresh){
   $('#sum').textContent=results.length+' · '+money(total);
   $('#export').disabled=$('#xlsx').disabled=!results.length;
   select($('tr.selected td:nth-child(3)')||$('tbody td'));
-  grid.scrollTop=grid.scrollHeight
+  grid.scrollTop=grid.scrollHeight;
+  const row=$('tr.writing');
+  if(row&&!reduce.matches){
+   const cells=[...row.querySelectorAll('td')];
+   cells.forEach((cell,j)=>cell.addEventListener('animationstart',()=>{
+    if(!row.isConnected||!row.classList.contains('writing'))return;
+    select(cell);
+    if(j===cells.length-1)select(cells[1])
+   },{once:true}))
+  }
  };
  $('.search').oninput();
  $('#xlsx').onclick=()=>downloadBook([titles,...results.map(fields)]);
@@ -224,7 +241,10 @@ function render(fresh=false){
  board.innerHTML='<h3>История действий</h3><p class="hint">Филиал определяет флориста. При смене статуса бот уведомляет клиента.</p>'+events.map(({time,text,o})=>`<div class="log">${icon(text.includes('базу')?'db':'bolt')}<div class="info">${text}<small>№${o.id} · ${items[o.product]}${o.sample?' · Пример':''}</small></div><time>${clock(time)}</time></div>`).join('')
  }
  board.scrollTop=0;
- if(!reduce.matches&&section!=='db')board.animate([{opacity:.55,transform:'translateY(5px)'},{opacity:1,transform:'none'}],{duration:280,easing:'ease-out'})
+ if(!reduce.matches&&section==='db'&&!fresh&&ownerOpen){
+  $('tr.selected .tag')?.animate([{opacity:.2,transform:'translateY(4px)'},{opacity:1,transform:'none'}],{duration:200,easing:'cubic-bezier(.23,1,.32,1)'})
+ }
+ if(!reduce.matches&&section!=='db')board.animate([{opacity:.55,transform:'translateY(5px)'},{opacity:1,transform:'none'}],{duration:220,easing:'cubic-bezier(.23,1,.32,1)'})
 }
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');
 function restart(){
@@ -263,7 +283,7 @@ function control(state){
  if(state==='ended'){pane('client');guide(6,'Заказ готов. Теперь попробуй сам.')}
 }
 const player=createWalkthrough({steps,reset:intro,onState:control,guard:'#controls',
- onStep:({label})=>{$('#hint').textContent=label}
+ onStep:({label})=>{if(label!=='Владелец получает уведомление')$('#hint').textContent=label}
 });
 function manual(){player.stop()}
 function menu(open){

@@ -7,9 +7,9 @@
 <meta name="description" content="Создаю сайты и ботов для Telegram и других платформ, автоматизирую задачи, работаю с базами данных. Делаю карточки товаров, монтаж и 3D-графику. Во всех проектах использую ИИ.">
 <meta name="theme-color" content="#0e0e14">
 <link rel="icon" href="cat.svg">
-<link rel="stylesheet" href="style.css?v=7">
-<script defer src="art.js?v=7"></script>
-<script defer src="app.js?v=7"></script>
+<link rel="stylesheet" href="craft.css?v=9"><link rel="stylesheet" href="style.css?v=9">
+<script defer src="art.js?v=9"></script>
+<script defer src="app.js?v=9"></script>
 </head>
 <body id="top">
 <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -21,10 +21,12 @@
 <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
 <symbol id="expand" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></symbol>
 <symbol id="shrink" viewBox="0 0 24 24"><path d="M10 4v6H4m16 0h-6V4M4 14h6v6m4 0v-6h6"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></symbol>
 </svg>
 <header><div class="wrap bar">
 <a class="brand" href="#top"><img src="cat.svg" alt="" width="34" height="34">adibasik</a>
-<nav id="links"><a href="#projects">Проекты</a><a href="#services">Услуги</a><a href="#ideas">Идеи</a><a href="#about">Как я работаю</a></nav>
+<nav id="links"><a href="#projects">Проекты</a><a href="#services">Услуги</a><a href="#ideas">Пиксельная студия</a><a href="#about">Как я работаю</a></nav>
 <a class="github" href="https://github.com/adibasik" target="_blank" rel="noopener"><svg><use href="#git"/></svg>GitHub<svg class="small"><use href="#up"/></svg></a>
 <button id="mobileMenu" class="square" aria-expanded="false" aria-label="Меню" aria-controls="links"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
 </div></header>
@@ -32,27 +34,29 @@
 <section class="hero">
 <canvas id="sky" width="640" height="250" aria-hidden="true"></canvas>
 <div class="wrap intro">
-<div class="hello"><b>&gt;_</b> Привет, я</div>
 <h1>adibasik<span>.</span></h1>
-<p>Сайты, боты и автоматизация.<br>Дизайн, видео и 3D.</p>
-<div class="ai-note">Во всех проектах использую ИИ</div>
-<div class="actions"><a class="cta" href="#projects">Мои работы <svg><use href="#down"/></svg></a>
-<a class="cta secondary" href="#services">Услуги</a></div>
-<button id="motion" class="square" title="Остановить анимацию" aria-label="Остановить анимацию"><svg><use href="#pause"/></svg></button>
+<p>Делаю сайты, ботов и 3D.<br>Автоматизирую работу с заказами.</p>
+<a class="ai-note" href="#about">Как я использую ИИ в каждом проекте</a>
+<div class="actions"><a class="cta ts-button" href="#projects">Смотреть работы <svg><use href="#down"/></svg></a>
+<a class="link" href="#services">Услуги</a></div>
+<div class="sceneControls"><button id="night" aria-pressed="false"><svg><use href="#moon"/></svg><span>Ночь</span></button>
+<button id="motion" class="square" title="Остановить анимацию" aria-label="Остановить анимацию"><svg><use href="#pause"/></svg></button></div>
 </div>
 </section>
 <div class="wrap">
-<section id="projects"><h2>Проекты<sup>03</sup></h2>
+<section id="projects"><div class="indexRow"><h2>Проекты</h2><div class="jump"><a href="#forma">FORMA</a><a href="#koma">KOMA</a><a href="#desk">Order Desk</a></div></div>
 <div class="showcase">
 <article class="feature" id="forma">
  <div class="shots">
  <button class="show" id="previewForma" aria-haspopup="dialog" aria-label="Открыть студию FORMA">
- <img src="forma/cover.webp" width="1152" height="770" alt="Редактор с 3D-моделью наушников"><img src="forma/series.webp" width="1152" height="770" alt="Три карточки камеры" hidden loading="lazy">
+ <span class="album" data-view><img loading="lazy" src="forma/focus.webp" alt=""><img src="forma/nord.webp" alt=""><img src="forma/wave.webp" alt="Карточки камеры, термоса и наушников"></span>
+ <img data-view src="forma/cover.webp?v=9" alt="Редактор карточек" hidden loading="lazy">
+ <img data-view src="forma/series.webp?v=9" alt="Серия карточек" hidden loading="lazy">
  </button>
- <div class="choose" role="group" aria-label="Превью FORMA"><button aria-pressed="true">Студия</button><button aria-pressed="false">Серия карточек</button></div>
+ <div class="choose" role="group" aria-label="Превью FORMA"><button aria-pressed="true">Работы</button><button aria-pressed="false">Редактор</button><button aria-pressed="false">Экспорт</button></div>
  </div>
- <div class="copy"><div class="kind">3D · Карточки для маркетплейсов</div><h3>FORMA</h3>
- <p>Поверни товар, подбери свет и оформи три карточки. Можно загрузить своё фото, скачать серию или сохранить анимацию 3D-модели.</p>
+ <div class="copy"><h3>FORMA</h3><div class="kind">3D-студия для маркетплейсов</div>
+ <p>Из одной модели получаются обложка, крупный план и карточка с характеристиками. Выбери стиль, поверни товар и скачай серию или анимацию.</p>
  <div class="actions"><button id="openForma" class="cta" aria-haspopup="dialog">Автопоказ <svg><use href="#play"/></svg></button><button class="link" id="editForma">Вручную</button>
  <a class="outside" href="forma/index.html" target="_blank" rel="noopener" aria-label="FORMA в новой вкладке" title="Открыть в новой вкладке"><svg><use href="#up"/></svg></a></div>
  </div>
@@ -60,23 +64,25 @@
 <article class="feature" id="koma">
  <div class="shots">
  <button class="show" id="previewKoma" aria-haspopup="dialog" aria-label="Открыть KOMA Sushi Club">
- <img src="koma/home.webp?v=2" width="1152" height="770" alt="Меню" ><img src="koma/box.webp?v=2" width="1152" height="770" alt="Конструктор" hidden loading="lazy">
+ <span data-view class="sushiShot"><img src="koma/hero.webp" alt="Филадельфия" loading="lazy"><b>KOMA</b></span>
+ <img data-view src="koma/home.webp?v=9" alt="Сайт ресторана" hidden loading="lazy"><img data-view src="koma/box.webp?v=9" alt="3D-конструктор" hidden loading="lazy">
  </button>
- <div class="choose" role="group" aria-label="Превью KOMA Sushi Club"><button aria-pressed="true">Меню</button><button aria-pressed="false">Конструктор</button></div>
+ <div class="choose" role="group" aria-label="Превью KOMA Sushi Club"><button aria-pressed="true">Ролл</button><button aria-pressed="false">Сайт</button><button aria-pressed="false">Конструктор</button></div>
  </div>
- <div class="copy"><div class="kind">Сайт ресторана · 3D</div><h3>KOMA Sushi Club</h3>
- <p>Собери сет из 12 роллов, поверни его в 3D и поделись ссылкой. Пройти оформление можно без оплаты.</p>
+ <div class="copy"><h3>KOMA Sushi Club</h3><div class="kind">Меню и конструктор в 3D</div>
+ <p>Выбери три начинки и рассмотри сет со всех сторон. Цену видно сразу. Заказ можно пройти без оплаты.</p>
  <div class="actions"><button id="openKoma" class="cta" aria-haspopup="dialog">Автопоказ <svg><use href="#play"/></svg></button><button class="link" id="jumpBox">Собрать сет</button>
  <a class="outside" href="koma/index.html" target="_blank" rel="noopener" aria-label="KOMA Sushi Club в новой вкладке" title="Открыть в новой вкладке"><svg><use href="#up"/></svg></a></div>
  </div></article>
 <article class="feature" id="desk">
  <div class="shots">
  <button class="show" id="previewDesk" aria-haspopup="dialog" aria-label="Открыть Order Desk">
- <img src="desk/cover.webp?v=2" width="1152" height="770" alt="Чат" ><img src="desk/data.webp?v=2" width="1152" height="770" alt="Excel" hidden loading="lazy">
+ <span class="chatShot" data-view><span><img loading="lazy" src="desk/flowers.svg" alt=""><strong>Лист · цветы</strong>Какой букет собрать на завтра?</span><b>Пионовый <small>3 900 ₽</small></b><span>Заберу в 17:00</span></span>
+ <img data-view src="desk/cover.webp?v=9" alt="Чат и таблица" hidden loading="lazy"><img data-view src="desk/data.webp?v=9" alt="Уведомление владельца" hidden loading="lazy">
  </button>
- <div class="choose" role="group" aria-label="Превью Order Desk"><button aria-pressed="true">Чат</button><button aria-pressed="false">Excel</button></div>
+ <div class="choose" role="group" aria-label="Превью Order Desk"><button aria-pressed="true">Бот</button><button aria-pressed="false">Мастерская</button><button aria-pressed="false">Excel</button></div>
  </div>
- <div class="copy"><div class="kind">Telegram-бот · Excel · SQLite</div><h3>Order Desk</h3>
+ <div class="copy"><h3>Order Desk</h3><div class="kind">Telegram-бот, Excel и SQLite</div>
  <p>Выбери букет в чате. Бот запишет заказ в таблицу и уведомит владельца. Отметь букет готовым и скачай файл Excel.</p>
  <div class="actions"><button id="openDesk" class="cta" aria-haspopup="dialog">Автопоказ <svg><use href="#play"/></svg></button><button class="link" id="handsOn">Вручную</button>
  <a class="outside" href="desk/index.html" target="_blank" rel="noopener" aria-label="Order Desk в новой вкладке" title="Открыть в новой вкладке"><svg><use href="#up"/></svg></a></div>
@@ -99,14 +105,17 @@
 </div></section>
 
 <section id="ideas">
-<h2>Идеи<sup>01</sup></h2>
-<p class="muted">Следующий проект</p>
-<div id="concepts"></div>
+ <div><h2>Пиксельная студия</h2>
+ <p>Кота с обложки можно перекрасить. Выбери цвет и проведи по клеткам. Готовую картинку можно сохранить как аватар.</p>
+ <div id="palette" role="group" aria-label="Цвет кисти"></div>
+ <div class="actions"><button id="saveCat" class="cta">Скачать PNG</button><button class="link" id="resetCat">Сбросить</button></div>
+ <small>Эскиз для будущего редактора Pixel Forge</small></div>
+ <canvas width="16" height="16" id="pixels" aria-label="Пиксельный кот. Перемещай кисть стрелками, пробел закрашивает клетку" tabindex="0"></canvas>
 </section>
 <section id="about">
 <img src="cat.svg" width="82" height="82" alt="">
-<div><h2>Как я работаю</h2><p>Во всех проектах я использую искусственный интеллект. В разработке он помогает мне писать и проверять код, в дизайне — подбирать композицию и создавать изображения, в монтаже и 3D — готовить сцены и обрабатывать материалы.</p>
-<p>Могу объединить несколько задач в одном проекте. Например, сделать сайт с каталогом, оформить карточки товаров и подключить бота, который сохранит заказ в базе данных и сообщит о нём менеджеру.</p>
+<div><h2>Как я работаю</h2><p>Во всех проектах использую ИИ. С его помощью пишу и проверяю код, ищу композицию для карточек, готовлю материалы для монтажа и 3D.</p>
+<p>В портфолио три демопроекта. Можно посмотреть, как они работают, и в любой момент взять управление. Все примеры и исходники открыты на GitHub.</p>
 <a class="link" href="https://github.com/adibasik" target="_blank" rel="noopener">Мой GitHub <svg><use href="#up"/></svg></a></div>
 </section>
 </div></main>

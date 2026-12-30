@@ -172,9 +172,46 @@ function fallback(){
  viewer.update(rows)
 }
 function loadView(){
- const script=document.createElement('script');script.src='view.js?v=2';script.onerror=fallback;
+ const script=document.createElement('script');script.src='view.js?v=9';script.onerror=fallback;
  script.onload=()=>{try{viewer=window.komaView($('#scene'));viewer.update(rows)}catch{fallback()}};
  document.body.append(script)
 }
 const watch=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){watch.disconnect();loadView()}},{rootMargin:'650px'});
 watch.observe($('#preview'));
+
+const calm=matchMedia('(prefers-reduced-motion:reduce)');
+const outCurve='cubic-bezier(.23,1,.32,1)';
+$('#mix').onclick=()=>{
+ const remaining=[0,1,2,3,4,5];
+ rows=rows.map(current=>{
+  const pool=remaining.filter(n=>n!==current),n=pool[Math.floor(Math.random()*pool.length)];
+  remaining.splice(remaining.indexOf(n),1);return n
+ });
+ drawRows();
+ if(!calm.matches)$('#mix svg').animate([{transform:'rotate(-24deg)'},{transform:'none'}],{duration:220,easing:outCurve})
+};
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');
+ if(!b)return;
+ const {act,id}=b.dataset;
+ if(e.detail===0&&act&&['tab','fav','plus','minus'].includes(act)&&!modal.open){
+  const next=document.querySelector('[data-act="'+act+'"][data-id="'+id+'"]')||document.querySelector('[data-id="'+id+'"]');
+  if(next)next.focus({preventScroll:true})
+ }
+ if(calm.matches||e.detail===0&&!tourPage)return;
+ if(act==='tab'||act==='all'||act==='saved'){
+  document.querySelectorAll('.product').forEach((el,i)=>el.animate([{opacity:.32,transform:'translateY(9px)'},{opacity:1,transform:'none'}],{duration:240,delay:Math.min(i,5)*40,easing:outCurve,fill:'backwards'}))
+ }
+ if(['add','plus','minus','addSet'].includes(act)&&id!=='dish'){
+  $('#count').animate([{transform:'scale(.95)'},{transform:'scale(1.2)'},{transform:'none'}],{duration:250,easing:outCurve})
+ }
+ if(act==='fav'){
+  document.querySelector('.fav[data-id="'+id+'"] svg')?.animate([{transform:'scale(.94)'},{transform:'scale(1.22)'},{transform:'none'}],{duration:240,easing:outCurve})
+ }
+ if(b.hasAttribute('data-recipe')||b.id==='mix'){
+  document.querySelectorAll('.choice .photo').forEach((el,i)=>el.animate([{transform:'translateX(-10px) rotate(-22deg)',opacity:.25},{transform:'none',opacity:1}],{duration:250,easing:outCurve,delay:i*40,fill:'backwards'}))
+ }
+ if(modal.open&&['checkout','method','cart'].includes(act)){
+  $('#content').animate([{opacity:.5,transform:'translateX(12px)'},{opacity:1,transform:'none'}],{duration:200,easing:outCurve})
+ }
+});

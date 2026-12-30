@@ -111,28 +111,77 @@ function landscape(){
  'obbbbbbbbbbbbbb',
  'bbbbbbbbbbbbbbb'
  ],493,150,{o:'#ffaf56',r:'#ef532b',b:rock},2);
- for(let i=0;i<22;i++)rect(520+i,184-7*Math.sin(i/22*Math.PI),3,4,rock);
- for(let i=0;i<30;i++)rect(508+i,166-3*Math.sin(i/4)-i/6,1,3,'#ea572d');
- const {g:out,rect:dot,star:shine}=painter(sky);
- let ripples=Array.from({length:59},()=>[rand()*80-40,160+rand()*57,2+rand()*11]);
- let paused=matchMedia('(prefers-reduced-motion: reduce)').matches,loop,time=0;
- let toggle=document.querySelector('#motion');
+const {g:out,rect:dot,star:shine}=painter(sky);
+ const night=makeCanvas(w,h),n=painter(night);
+ const map=g.getImageData(0,0,w,h),d=map.data;
+ // Grade the same painted mountains by luminance so the skyline stays fixed.
+ const tones=[[7,10,22],[22,27,54],[36,57,102],[47,92,139],[85,157,184],[169,225,230],[249,239,210]];
+ for(let i=0;i<d.length;i+=4){
+  const k=Math.min(5.999,(d[i]*.42+d[i+1]*.45+d[i+2]*.13)/255*6);
+  const a=Math.floor(k);
+  for(let j=0;j<3;j++)d[i+j]=Math.round(tones[a][j]+(tones[a+1][j]-tones[a][j])*(k-a))
+ }
+ n.g.putImageData(map,0,0);
+ n.glow(445,92,92,'#529edf42','#27618a00');
+ for(let i=0;i<260;i++){
+  const x=rand()*w,y=rand()*85;
+  if(Math.hypot(x-444,y-108)>37)n.rect(x,y,1,1,'rgba(215,230,254,'+rand()*.78+')')
+ }
+ for(let i=0;i<28;i++){
+  const x=427+rand()*35,y=86+rand()*23;
+  if(Math.hypot(x-444,y-108)<25)n.rect(x,y,1+rand()*4,1+rand()*3,'#9cc8ce77')
+ }
+ const ripples=Array.from({length:59},()=>[rand()*80-40,160+rand()*57,2+rand()*11]);
+ const lights=Array.from({length:24},()=>[268+rand()*345,156+rand()*78,rand()*6.28]);
+ const media=matchMedia('(prefers-reduced-motion: reduce)');
+ const toggle=document.querySelector('#motion'),shift=document.querySelector('#night');
+ let paused=media.matches,loop,time=0,evening=false,visible=true;
  function frame(){
-   output.drawImage(base,0,0);
+   output.drawImage(evening?night:base,0,0);
    stars.forEach(([x,y],i)=>{out.globalAlpha=(Math.sin(time*1.7+i)+1)/2;shine(x,y,'#fff0c1')});
    out.globalAlpha=1;
-   ripples.forEach(([x,y,l],i)=>{let k=Math.sin(time*1.9+i);dot(442+x+k*5,y,l*(1+k*.45),1,Math.abs(x)<18?'#ffde81':'#ffaf7466')});
+   ripples.forEach(([x,y,l],i)=>{let k=Math.sin(time*1.9+i);dot(442+x+k*5,y,l*(1+k*.45),1,evening?'#abe4ff96':Math.abs(x)<18?'#ffde81':'#ffaf7466')});
    let t=(time+1)%10;
    if(t<1.6)for(let i=0;i<30;i++){out.globalAlpha=Math.max(0,Math.sin(t/1.6*Math.PI)*(1-i/30));dot(420-t*74+i,7+t*36-i*.48,2,1,'#ffead2')}
+   lights.forEach(([x,y,a])=>{
+    out.globalAlpha=Math.max(0,Math.sin(time*1.8+a*8))*(evening?.95:.65);
+    dot(x+6*Math.cos(a+time*.65),y+5*Math.sin(a+time),1,1,'#ffe8a3')
+   });
    out.globalAlpha=1;
-   time+=.08
+   const dark=evening?'#090e1b':rock;
+   for(let i=0;i<26;i++){
+    const f=i/26,up=Math.sin(f*3.1)*7+Math.sin(time*2-f*3)*f*5;
+    dot(517+i,183-up,3,4,dark)
+   }
+   for(let i=0;i<33;i++){
+    const f=i/33,yy=166+Math.sin(f*6-time*2.7)*3*f-f*5;
+    dot(507+i,yy,1,3,'#f16234');dot(507+i,yy,1,1,'#ffb151')
+   }
+   if(!paused)time+=.065
  }
  function play(){
    clearInterval(loop);frame();
-   if(!paused&&!document.hidden)loop=setInterval(frame,80);
+   if(!paused&&visible&&!document.hidden&&!document.querySelector('dialog[open]'))loop=setInterval(frame,65);
    toggle.title=paused?'Включить анимацию':'Остановить анимацию';
    toggle.setAttribute('aria-label',toggle.title);toggle.querySelector('use').setAttribute('href',paused?'#play':'#pause')
  }
- toggle.onclick=()=>{paused=!paused;play()};document.addEventListener('visibilitychange',play);play()
+ function changeScene(){
+  evening=!evening;
+  if(!paused&&!media.matches){
+   const old=sky.cloneNode();old.removeAttribute('id');old.className='lastSky';
+   old.getContext('2d').drawImage(sky,0,0);sky.after(old);
+   old.animate([{opacity:1},{opacity:0}],{duration:600,easing:'ease-in-out'}).onfinish=()=>old.remove()
+  }
+  shift.setAttribute('aria-pressed',String(evening));
+  shift.querySelector('span').textContent=evening?'Закат':'Ночь';
+  shift.querySelector('use').setAttribute('href',evening?'#sun':'#moon');
+  document.body.classList.toggle('evening',evening);frame()
+ }
+ shift.onclick=changeScene;
+ media.addEventListener('change',()=>{paused=media.matches;play()});
+ toggle.onclick=()=>{paused=!paused;play()};
+ new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;play()}).observe(sky);
+ new MutationObserver(play).observe(document.querySelector('dialog'),{attributes:true,attributeFilter:['open']});
+ document.addEventListener('visibilitychange',play);play()
 }
 landscape();

@@ -9,10 +9,10 @@
 try{if(['light','dark'].includes(localStorage.getItem('koma-theme')))document.documentElement.dataset.theme=localStorage.getItem('koma-theme')}catch{}
 if(!document.documentElement.dataset.theme)document.documentElement.dataset.theme='dark'
 </script>
-<link rel="icon" href="mark.svg"><link rel="stylesheet" href="koma.css?v=3">
-<script defer src="../player.js?v=1"></script>
-<script defer src="shop.js?v=3"></script>
-<script defer src="walk.js?v=1"></script>
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="../craft.css?v=9"><link rel="stylesheet" href="koma.css?v=9">
+<script defer src="../player.js?v=9"></script>
+<script defer src="shop.js?v=9"></script>
+<script defer src="walk.js?v=9"></script>
 </head>
 <body id="top">
 <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -35,7 +35,7 @@ if(!document.documentElement.dataset.theme)document.documentElement.dataset.them
 <main>
 <section class="hero">
 <div class="poster">
-<div class="label"><i></i> Koma Sushi Club</div>
+
 <h1>Собери<br>свой <span>сет<svg viewBox="0 0 224 27" preserveAspectRatio="none" aria-hidden="true"><path d="M2 18Q96 -3 219 9L162 10Q103 10 6 21L197 4Q201 5 203 9L84 17L0 25Z"/></svg></span></h1>
 <p>Три ряда по четыре ролла. Выбери начинку для каждого и рассмотри сет в 3D.</p>
 <div class="heroBtns"><a class="pill red" href="#set"><svg><use href="#cube"/></svg>Собрать сет</a><a class="link" id="startTour" href="?tour"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M10 8l6 4-6 4Z" fill="currentColor"/></svg>Автопоказ</a></div>
@@ -62,7 +62,7 @@ if(!document.documentElement.dataset.theme)document.documentElement.dataset.them
 <div class="camera"><button data-act="rotate" data-id="-1" aria-label="Повернуть влево">←</button><button data-act="reset">Вид сверху</button><button data-act="rotate" data-id="1" aria-label="Повернуть вправо">→</button></div>
 </div>
 <div class="configure"><h2>Свой сет</h2><p>12 штук · по 4 ролла в каждом ряду</p>
-<div class="recipes" aria-label="Готовые сочетания"><button data-recipe="023">Классика</button><button data-recipe="051">С лососем</button><button data-recipe="345">Маки</button></div>
+<div class="recipes" aria-label="Готовые сочетания"><button data-recipe="023">Классика</button><button data-recipe="051">С лососем</button><button data-recipe="345">Маки</button><button id="mix" title="Случайный сет" aria-label="Случайный сет"><svg viewBox="0 0 24 24"><path d="M3 6h2q4 0 7 6t7 6h2m-4-4 4 4-4 4M3 18h2q2 0 4-3m6-7q1-2 4-2h2m-4-4 4 4-4 4"/></svg></button></div>
 <div id="rows"></div><button class="pill red wide" id="addSet" data-act="addSet"></button>
 <button id="share">Скопировать ссылку на сет</button>
 </div></section>

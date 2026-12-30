@@ -8,7 +8,7 @@
 
 Вкладка Excel поддерживает поиск, экспорт найденных строк в XLSX и CSV. Кнопки «Карточки» и «События» открывают детали заказов и журнал. Заказы, включая заказы автопоказа, сохраняются в IndexedDB браузера. Сброс восстанавливает три примера. Браузерная демонстрация имитирует Telegram и лист Excel. Внешним сервисам ничего не отправляется.
 
-Для локального запуска откройте desk/index.html, сохранив рядом с папкой desk общий файл player.js. Готовая сборка экспорта находится в book.js. Для пересборки из папки desk выполните `npm install --no-save fflate@0.8.2 esbuild` и `npx esbuild book-source.js --bundle --minify --outfile=book.js`. [Лицензия fflate](fflate-LICENSE.txt).
+Для локального запуска откройте desk/index.html, сохранив рядом с папкой desk общие файлы player.js и craft.css. Готовая сборка экспорта находится в book.js. Для пересборки из папки desk выполните `npm install --no-save fflate@0.8.2 esbuild` и `npx esbuild book-source.js --bundle --minify --outfile=book.js`. [Лицензия fflate](fflate-LICENSE.txt).
 
 ## Отдельная версия для Telegram
 

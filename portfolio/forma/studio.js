@@ -23,6 +23,7 @@ function buttons(target,items,key){
  const parent=$(target);
  for(const [i,[name]] of items.entries()){
   const b=document.createElement('button');b.title=name;b.setAttribute('aria-label',name);b.dataset[key]=i;
+  if(key==='design')b.innerHTML='<canvas aria-hidden="true"></canvas>'+name;
   if(key==='page')b.innerHTML='<canvas></canvas><span><small>0'+(i+1)+'</small>'+name+'</span>';
   if(key==='ratio')b.textContent=name;
   if(key==='color')b.style.backgroundColor=items[i][1];
@@ -31,6 +32,7 @@ function buttons(target,items,key){
   else parent.append(b)
  }
 }
+buttons('#layouts',[['Орбита'],['Печать'],['Затмение']],'design');
 buttons('#pages',pageNames.map(n=>[n]),'page');buttons('#ratios',formats,'ratio');
 buttons('#products',products.slice(0,3),'product');buttons('#colors',finishes,'color');buttons('#backgrounds',backgrounds,'bg');
 const ranges=[['light','Свет',40,160,'%'],['zoom','Масштаб',55,145,'%'],['yaw','Поворот',-180,180,'°'],['pitch','Наклон',-55,55,'°']];
@@ -46,7 +48,7 @@ function setRanges(){
  }
 }
 function controls(){
- selected('page',page);selected('ratio',state.ratio);
+ selected('design',state.design);$('#formatInfo').textContent='1200 × '+ratio()+' px';selected('page',page);selected('ratio',state.ratio);
  selected('product',state.product);selected('color',state.color);selected('bg',state.bg);
  $('#productName').value=products[state.product][0]+(!model&&state.product!==3?' · 2D':'');
  $('#colorName').value=finishes[state.color][0];$('#bgName').value=backgrounds[state.bg][0];
@@ -98,12 +100,29 @@ function paint(canvas,p,width,source){
  if(canvas.width!==width||canvas.height!==height){canvas.width=width;canvas.height=height}
  draw(canvas,state,p,source)
 }
+let ghost;
+function transition(kind,dir=1){
+ if(reduced.matches||document.activeElement?.matches(':focus-visible')||!art.width)return;
+ ghost?.remove();
+ const copy=ghost=document.createElement('canvas');
+ copy.setAttribute('aria-hidden','true');copy.width=art.width;copy.height=art.height;
+ copy.getContext('2d').drawImage(art,0,0);
+ copy.style.cssText='position:absolute;pointer-events:none;width:'+art.style.width+';height:'+art.style.height;
+ $('#surface').append(copy);
+ const frames=kind==='page'?[{opacity:1,transform:'none'},{opacity:0,transform:'translateX('+(-dir*15)+'px) scale(.97)'}]:
+ kind==='design'?[{clipPath:'inset(0 0 0 0)'},{clipPath:'inset(0 0 0 100%)'}]:[{opacity:1},{opacity:0}];
+ copy.animate(frames,{duration:kind==='design'?400:220,easing:kind==='design'?'cubic-bezier(.77,0,.175,1)':'cubic-bezier(.23,1,.32,1)'}).onfinish=()=>copy.remove()
+}
 function refresh(full=false,quick=false){
  cancelAnimationFrame(renderTick);
  const width=quick?504:900;
  const src=object(page,width);
  paint(art,page,width,src);
  paint(thumbs[page],page,180,src);
+ if(!quick)all('#layouts canvas').forEach((canvas,design)=>{
+  canvas.width=78;canvas.height=round(78*ratio()/1200);
+  draw(canvas,{...state,design},page,src)
+ });
  if(full)thumbs.forEach((canvas,i)=>{if(i!==page)paint(canvas,i,180,object(i,192))});
  fit()
 }
@@ -112,20 +131,20 @@ function queue(){
 }
 function sync(full=true){controls();refresh(full);store()}
 function flip(next){
- stopSpin();page=(next+3)%3;sync(false);
- if(!reduced.matches)art.animate([{opacity:.55,transform:'translateY(7px)'},{opacity:1,transform:'none'}],{duration:285,easing:'ease-out'})
+ stopSpin();if(page===(next+3)%3)return;transition('page',next>page?1:-1);page=(next+3)%3;sync(false)
 }
 function choose(key,i){
  stopSpin();if(key==='page'){flip(i);return}
  if(state[key]===i)return;
+ if(key!=='ratio')transition(key);
  remember();
  if(key==='product'){
-  state={...productState(i),bg:state.bg,ratio:state.ratio,color:state.color,light:state.light};photo=null
+  state={...productState(i),design:state.design,bg:state.bg,ratio:state.ratio,color:state.color,light:state.light};photo=null
  }else state[key]=i;
  sync();
- if(!reduced.matches)art.animate([{opacity:.74},{opacity:1}],{duration:255})
+
 }
-for(const key of ['page','product','ratio','color','bg']){
+for(const key of ['page','product','ratio','color','bg','design']){
  all('[data-'+key+']').forEach(b=>b.onclick=()=>choose(key,+b.dataset[key]))
 }
 for(const b of all('[data-tab]'))b.onclick=()=>switchTab(b.dataset.tab);
@@ -196,7 +215,7 @@ $('#file').onchange=async e=>{
   const scale=min(1,1800/max(img.width,img.height)),buf=document.createElement('canvas');
   buf.width=max(1,round(img.width*scale));buf.height=max(1,round(img.height*scale));buf.getContext('2d').drawImage(img,0,0,buf.width,buf.height);
   stopSpin();remember();photo=buf;
-  state={...productState(3),bg:state.bg,ratio:state.ratio,copy:state.product===3?state.copy:products[3].slice(1)};sync();notify('Фото остаётся в этой вкладке')
+  state={...productState(3),design:state.design,bg:state.bg,ratio:state.ratio,copy:state.product===3?state.copy:products[3].slice(1)};sync();notify('Фото остаётся в этой вкладке')
  }catch{notify('Не удалось открыть фото')}finally{URL.revokeObjectURL(src)}
 };
 function proof(){
@@ -274,6 +293,7 @@ const steps=[
   }))return false;
   sync(false);return true
  }},
+ step('[data-design="2"]','Пробуем тёмный макет'),
  step('[data-page="1"]','Смотрим деталь крупным планом',1030),
  step('[data-page="2"]','Проверяем характеристики',1250),
  step('[data-page="0"]','Возвращаемся к обложке',980),
@@ -296,7 +316,7 @@ player=createWalkthrough({
   previewOnly=true;undo.length=redo.length=0;photo=null;page=0;state=productState(0);switchTab('scene');sync()
  },
  onStep(s,i){
-  $('#counter').textContent=(i+1)+' / '+steps.length;$('#hint').textContent=s.label;$('#guide i').style.width=(i+1)/steps.length*100+'%'
+  $('#counter').textContent=(i+1)+' / '+steps.length;$('#hint').textContent=s.label;$('#guide i').style.transform='scaleX('+((i+1)/steps.length)+')'
  },
  onState(mode){
   guide.hidden=mode==='manual'||mode==='ended';
@@ -320,7 +340,7 @@ function loadLocal(){
   if(!v||![0,1,2].includes(v.product)||![0,1,2].includes(v.ratio)||![0,1,2,3,4].includes(v.color)||![0,1,2,3,4].includes(v.bg))return;
   if(v.frames?.length!==3||!v.frames.every(f=>['yaw','pitch','zoom','roll'].every(k=>Number.isFinite(f[k])))||!Number.isFinite(v.light))return;
   if(v.copy?.length!==8||!v.copy.every(s=>typeof s==='string'))return;
-  state=v
+  v.design=[0,1,2].includes(v.design)?v.design:0;state=v
  }catch{}
 }
 async function init(){

@@ -18,7 +18,8 @@ header{height:76px;padding:0 var(--margin);position:sticky;top:0;background:var(
 .brand img{width:50px;transform:rotate(-9deg)}
 nav{gap:3.1vw;font-weight:650;font-size:15px}
 nav a:hover,nav button:hover,.link:hover,footer button:hover{color:var(--red)}
-sup{font-size:11px;color:var(--red);font-weight:850}
+sup{font-size:11px;color:#c62d18;font-weight:850}
+[data-theme=dark] sup{color:var(--red)}
 .tools{gap:24px}
 #saved{position:relative}#saved.active svg,.fav.active svg{color:var(--red);fill:var(--red)}
 #saved svg{width:25px;height:25px}
@@ -196,17 +197,16 @@ footer{flex-wrap:wrap}footer p{order:3;width:100%}
 [data-theme=dark] #preview{background:radial-gradient(ellipse at 42% 42%,#896953,#4a3931 58%,#302825);color:var(--ink);color-scheme:only dark}
 [data-theme=dark] .picture{background:#332c26}
 [data-theme=dark] .photo{filter:brightness(.84) saturate(1.12)}
-[data-theme=dark] .picture .photo{mask-image:radial-gradient(ellipse,#000 47%,#000b 58%,transparent 73%)}
 [data-theme=dark] :is(header,.hero,.heroImg,#preview,#set){border-color:var(--edge)}
 #startTour svg{transform:none;width:20px}
 .heroBtns{flex-wrap:wrap}
 #showbar:not([hidden]){position:fixed;bottom:max(15px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:90;display:flex;align-items:center;gap:6px;max-width:calc(100vw - 20px);width:max-content;padding:6px 8px 6px 17px;border-radius:32px;background:#231f1cf5;color:#f8eadd;border:1px solid #ffffff36;box-shadow:0 6px 24px #10090055;font-size:14px;line-height:1.2}
-#showbar button{height:36px;border-radius:24px;flex-shrink:0}
+#showbar button{color:#fff3e7;height:36px;border-radius:24px;flex-shrink:0}
 #phase{margin-right:8px;display:flex;align-items:center;gap:9px}
 #phase:before{content:'';flex:none;width:7px;height:7px;background:#ff7954;border-radius:50%}
 #pauseTour{min-width:76px;padding:0 14px;font-weight:650;background:#60433a}
 #ownTour{width:34px}
-#showbar button:hover{background:#92412e}
+#showbar button:hover{background:#92412e;color:#fff3e7}
 #ownTour svg{width:18px}
 dialog:has(#showbar:not([hidden])) #content{padding-bottom:100px}
 dialog #showbar:not([hidden]){left:calc(100% - min(245px,50%))}
@@ -215,3 +215,95 @@ dialog #showbar:not([hidden]){left:calc(100% - min(245px,50%))}
 
 #menu,#set{scroll-margin-top:0}
 [data-theme=dark] .fav{color:#e4d7c3;background:#1918169c}[data-theme=dark] .fav:hover{background:#191816}[data-theme=dark] .fav.active svg{color:#ff735b;fill:#ff735b}
+
+:root{--tone:#b5301b;--scroll:#ab8772}
+:root[data-theme=dark]{--tone:#ff7255;--paper:#171513;--ink:#f4ead8;--edge:#433a32;--scroll:#735043}
+header{height:72px}
+.brand{letter-spacing:-.04em}
+.hero{isolation:isolate;grid-template-columns:52% 48%;overflow:hidden;border:none;background:#681611;color:#fff0d6}
+.heroImg{position:absolute;inset:0 0 0 37%;z-index:-1;border:none;min-height:0}
+.heroImg:after,.hero:before{content:'';position:absolute;inset:0;pointer-events:none}
+.heroImg:after{background:linear-gradient(90deg,#681611,transparent 33%),linear-gradient(0deg,#26070562,transparent 28%)}
+.hero:before{background:linear-gradient(103deg,#270d0a 0%,#450e0be8 27%,transparent 61%);z-index:0}
+.heroImg img{object-position:center 45%;animation:serve 1s var(--ease-out)}
+[data-theme=dark] .heroImg img{filter:brightness(.91)}
+@keyframes serve{from{transform:translate(4%,-3%) scale(1.05)}}
+.poster{position:relative;z-index:1;padding-block:5vw 5.7vw;pointer-events:none}
+.poster>*{pointer-events:auto}
+.poster h1{font-size:8.55vw;letter-spacing:-.04em;line-height:.96;margin:0 0 2.45vw;font-weight:900}
+.poster h1 svg{fill:#ff633d;bottom:-.18em;animation:drawLine 600ms var(--ease-out) 160ms backwards}
+@keyframes drawLine{from{clip-path:inset(0 100% 0 0)}}
+.poster p{max-width:min(35vw,22em);color:#f8dfcf;font-weight:500;line-height:1.45}
+.heroBtns .red,[data-theme=dark] .heroBtns .red{background:#ffefcf;color:#40140b;border:0}
+.heroBtns .red:hover,[data-theme=dark] .heroBtns .red:hover{background:#ffd39e}
+#startTour{color:#fff3dc}
+.caption{right:7%;bottom:7%;z-index:2;background:#3d100bdd;border-radius:30px;font-weight:570;padding:10px 17px;color:#ffe9cf}
+.caption:hover{transform:none;color:white;background:#2c0909}
+.stamp{left:auto;top:8%;right:4%;width:9.5vw;height:9.5vw;transform:rotate(12deg)}
+.stamp circle{fill:#ffdfa9;stroke:none}
+[data-theme=dark] .stamp{filter:none}
+.stamp text{transform-origin:center;animation:stampTurn 36s linear infinite}
+@keyframes stampTurn{to{transform:rotate(360deg)}}
+.pad{padding-block:4.2vw 6vw}
+.menuhead{margin-bottom:2.5vw}
+h2{font-size:clamp(39px,4.35vw,76px);letter-spacing:-.04em}
+#tabs button{padding:9px 16px}
+#dishes{gap:38px 2vw}
+.product{border:none}
+.picture,#content .picture{aspect-ratio:1.24;border-radius:14px;display:flex;justify-content:center;align-items:center}
+[data-theme=dark] .picture{border-radius:14px;background:#a89c8a}
+.picture .photo,#content .picture .photo,[data-theme=dark] .picture .photo{width:100%;mask-image:none;filter:none;transition:transform 400ms var(--ease-out)}
+[data-theme=dark] .picture .photo{filter:brightness(.84) saturate(1.08) sepia(.12)}
+.fav,[data-theme=dark] .fav{color:#30271e;background:#fff9edbd}
+[data-theme=dark] .fav.active svg,.fav.active svg{color:#ba2719;fill:#ba2719}
+[data-theme=dark] .fav:hover{color:#161511;background:#fffcf5}
+.product .between{margin-top:14px}
+.product .description{margin-top:5px}
+.product .plus,.product .qty{background:var(--soft);color:var(--ink)}
+[data-theme=dark] .product .plus{color:#f5e1c4}
+.product .plus:hover,[data-theme=dark] .product .plus:hover{background:var(--red);color:var(--paper)}
+:root[data-theme=dark] .red{background:#c93922}
+#preview{background:#decbb5}
+[data-theme=dark] #preview{background:radial-gradient(ellipse at 52% 45%,#984322,#561c13 63%,#370f0b)}
+#preview:before{content:'';position:absolute;inset:0;background:url(mark.svg) 50% 50% / 78% auto no-repeat;opacity:.105;pointer-events:none}
+.eyebrow{letter-spacing:0;font-size:15px;font-weight:600;text-transform:none;top:5%;left:5%}
+.configure{padding:3.6vw 4vw}
+.recipes{gap:8px}
+.recipes button{min-height:38px}
+#mix{width:40px;padding:0;display:grid;place-items:center}
+#mix svg{width:19px;height:19px}
+#mix:active svg{transform:rotate(16deg)}
+.choice{padding:10px 0}
+#addSet{border-radius:12px}
+#content .wide{border-radius:11px}
+dialog[open]{animation:arrive 320ms var(--ease-drawer)}
+@starting-style{#toast:not(:empty){opacity:0;translate:0 10px}}
+#toast{transition:opacity 200ms var(--ease-out),translate 200ms var(--ease-out)}
+@media(hover:hover) and (pointer:fine){.picture:hover .photo{transform:scale(1.045) rotate(-2deg)}}
+@media(hover:none){.picture:hover .photo{transform:none}}
+@media(max-width:1040px){#tabs button{padding-inline:13px}.recipes{gap:6px}.recipes button{padding:6px 10px}.configure{padding-inline:3vw}.poster{padding-block:6vw}}
+@media(max-width:820px){header{height:64px}.poster p{max-width:39vw}.poster h1{margin-bottom:3.6vw}.configure{padding:28px var(--margin) 34px}}
+@media(max-width:700px){
+ .hero{display:flex;padding-bottom:58vw}
+ .heroImg{inset:auto 0 0;width:100%;height:78vw}
+ .heroImg:after{background:linear-gradient(180deg,#681611,transparent 29%),linear-gradient(0deg,#30070355,transparent 24%)}
+ .hero:before{background:linear-gradient(180deg,#320d0a,transparent 56%)}
+ .poster{padding:32px var(--margin) 9px}
+ .poster h1{font-size:16.55vw;margin:0 0 6vw}
+ .poster p{max-width:87vw;font-size:16px}
+ .heroBtns{margin-top:18px}
+ .stamp{width:18vw;height:18vw;bottom:40vw;right:5%;top:auto}
+ .caption{right:5%;font-size:13px;padding:9px 13px}
+ .menuhead{margin-bottom:21px}
+ .pad{padding-block:36px 46px}
+ #dishes{gap:24px 4vw}
+ .picture{aspect-ratio:1}
+ .fav{top:6px;right:6px;width:31px;height:31px}
+ .product .between{margin-top:9px;gap:4px}
+ .pname{font-size:17px}
+ .eyebrow{font-size:13px}
+ .recipes button{font-size:13px}
+}
+@media(max-width:390px){.recipes button{padding-inline:8px;font-size:12px}#mix{width:34px}.recipes{gap:4px}#tabs button{padding-inline:9px}}
+@media(max-width:370px){.picture{aspect-ratio:1.24}.pname{font-size:21px}}
+:root[data-theme=dark] .heroBtns .red{background:#ffefcf;color:#40140b}.poster h1{font-size:8.2vw}@media(max-width:700px){.poster h1{font-size:16.55vw}}

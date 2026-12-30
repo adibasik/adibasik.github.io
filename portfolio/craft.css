@@ -1,0 +1,12 @@
+:root{--ease-out:cubic-bezier(.23,1,.32,1);--ease-in-out:cubic-bezier(.77,0,.175,1);--ease-drawer:cubic-bezier(.32,.72,0,1);accent-color:var(--tone);caret-color:var(--tone);scrollbar-color:var(--scroll,#57545b) transparent}
+::selection{background:var(--tone);color:#110f14}
+:focus-visible{outline:2px solid var(--tone);outline-offset:3px}
+:where(button,a){-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button:active:not(:disabled),a.cta:active{scale:.97}
+:where(button,a.cta){transition:scale 160ms var(--ease-out),color 160ms ease,background-color 160ms ease}
+dialog[open]{transform-origin:center;animation:openPanel 250ms var(--ease-out)}
+dialog[open]::backdrop{animation:dim 250ms ease}
+@keyframes openPanel{from{opacity:0;transform:translateY(12px) scale(.97)}}
+@keyframes dim{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){*,*::after,*::before,dialog::backdrop{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+@media(hover:none){button:hover,button:active,a:hover{transform:none}}

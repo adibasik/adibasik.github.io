@@ -7,8 +7,8 @@
 <meta name="theme-color" content="#18181c">
 <title>FORMA — 3D-студия карточек для маркетплейсов</title>
 <meta name="description" content="Создай серию рекламных карточек для маркетплейса. Три объёмные модели, свои фото, настройка света, ракурса и текста. Экспорт в PNG, JPG и ZIP.">
-<link rel="icon" href="mark.svg"><link rel="stylesheet" href="studio.css?v=1">
-<script defer src="../player.js?v=1"></script><script defer src="app.js?v=1"></script>
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="../craft.css?v=9"><link rel="stylesheet" href="studio.css?v=9">
+<script defer src="../player.js?v=9"></script><script defer src="app.js?v=9"></script>
 </head>
 <body inert>
 <div id="loading" role="status">Загружаем студию…</div>
@@ -28,7 +28,7 @@
 </svg>
 <header>
 <div class="brand"><img src="mark.svg" alt="" width="31" height="31">FORMA</div>
-<span class="subtitle">Студия карточек</span>
+<span class="subtitle">Студия карточек</span><span id="formatInfo"></span>
 <div id="history"><button id="undo" aria-label="Отменить" title="Отменить (Ctrl + Z)"><svg><use href="#back"/></svg></button><button id="redo" aria-label="Вернуть" title="Вернуть (Ctrl + Y)"><svg class="flip"><use href="#back"/></svg></button></div>
 <div id="controls"><button id="tour"></button><button id="own" aria-label="Вернуться к своему проекту" hidden>Мой проект</button></div>
 <button class="primary" id="export"><svg><use href="#save"/></svg>Экспорт</button>
@@ -42,7 +42,7 @@
 <span id="status" role="status"></span>
 </aside>
 <section id="studio" aria-label="Просмотр карточки">
-<div id="surface"><canvas id="art" tabindex="0" aria-label="Карточка. Перетащи товар для поворота или используй стрелки."></canvas></div>
+<div id="layouts" aria-label="Стиль серии" role="group"></div><div id="surface"><canvas id="art" tabindex="0" aria-label="Карточка. Перетащи товар для поворота или используй стрелки."></canvas></div>
 <div id="tools">
 <button id="prev" aria-label="Предыдущая карточка"><svg><use href="#left"/></svg></button>
 <button id="spin" aria-label="Вращать товар" title="Вращать товар" aria-pressed="false"><svg><use href="#rotate"/></svg> Вращать</button>
